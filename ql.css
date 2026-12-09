@@ -245,15 +245,7 @@ html,body{overflow-x:clip}
 .phi b{font-family:var(--px);font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:900px){.phi b{font-size:10px}.phi .ico{width:22px;height:22px}}
 /* v6: less pixel font, black + purple */
-h1,h2,h3,.btn,.atc,.more,.acc summary,legend,.stabs button,.filters summary,.fhead b,.mlinks a,.cat span,.none b,.cempty b,.nlok,.nlside b,.wmeta,.sz button,.dt small,.toast i,.hpick button span,.stickybar span{font-family:var(--sans)!important}
-h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1}
-.sinfo h1,.info h1,.phead h1,.pinfo h3,.cat span{text-transform:none}
-.sh h2,.qsec h2,.circle h2,.nlsec h2{text-transform:uppercase;font-weight:800;letter-spacing:-.03em}
-.btn,.atc,.more,.acc summary,legend,.stabs button,.filters summary{font-weight:600;letter-spacing:.07em}
-/* keep the pixel font as an accent only */
-.logo,.hx h1.vault,.hx h1.vault *,.qtx h2,.hxword,.fword,.lbl,.mono,.ann{font-family:var(--px)}
-.hx h1.vault,.hx h1.vault *,.qtx h2,.hxword{font-family:var(--pxh)!important;letter-spacing:0}
-.qtx h2{text-transform:uppercase}
+.sinfo h1,.info h1{font-family:var(--sans)!important;font-weight:700;text-transform:none;letter-spacing:-.025em;line-height:1.02}
 /* hero: pure black with a soft purple glow */
 .hx{background:#000}
 .hxbg{background:radial-gradient(55% 55% at 66% 58%,rgba(112,58,190,.30),rgba(112,58,190,0) 70%),radial-gradient(40% 45% at 12% 90%,rgba(90,40,150,.16),rgba(90,40,150,0) 70%),#000}
