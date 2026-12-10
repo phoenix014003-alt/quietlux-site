@@ -276,3 +276,8 @@ html,body{overflow-x:clip}
 .sview .spin.sv canvas,.spin.sv canvas{mix-blend-mode:multiply!important;-webkit-mask-image:none;mask-image:none}
 @media(min-width:901px){.ringwrap,.hxfloor{left:66%}}
 .spin.sv{mix-blend-mode:multiply}
+/* v8: client logo, pixelated */
+.logo .lq{width:42px!important;height:47px!important;margin-top:-6px}
+.fbrand .lq,.panel .logo .lq{width:28px!important;height:31px!important}
+.tlogo svg{width:16px;height:18px}
+@media(max-width:900px){.logo .lq{width:25px!important;height:28px!important;margin-top:-2px}}
