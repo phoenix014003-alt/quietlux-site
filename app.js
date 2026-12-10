@@ -135,8 +135,8 @@ function home(){const h=byId('palm');return `
  <ul class="cfeat"><li>${ic('users')}<span><b>Private member directory</b>Connect with owners by city and interest.</span></li><li>${ic('gem')}<span><b>First access</b>Numbered editions reserved for members 48 hours early.</span></li><li>${ic('shield')}<span><b>Yours, privately</b>Your vault and profile stay private until you share them.</span></li></ul></div>
 </div></section>
 <section class="sec"><div class="wrap">
- <div class="sh"><div><small class="lbl">In the detail</small><h2>Up close</h2></div><a class="more" href="#shop-spectrum">Shop Spectrum ${ic('arrow')}</a></div>
- <div class="detail"><a class="dt" href="#shop"><img src="${HQ('prints')}" alt="Different prints" loading="lazy"><small>Different prints</small></a>${['vortex','melt','wave','ribbon','onyx'].map(byId).map(p=>`<a class="dt" href="#p-${p.id}"><img src="${PH(p.id)}" alt="${p.n}" loading="lazy"><small>${p.n}</small></a>`).join('')}</div>
+ <div class="sh"><div><small class="lbl">The prints, up close</small><h2>Up close</h2></div><a class="more" href="#shop-spectrum">Shop Spectrum ${ic('arrow')}</a></div>
+ <div class="detail">${[['boulevard','palm','GTA 6 · Palm Boulevard'],['backpanel','palm','GTA 6 · Back panel'],['neon','neon','GTA 6 · Neon skyline'],['d_vortex','vortex','Spectrum · Vortex'],['d_ribbon','ribbon','Spectrum · Ribbon'],['d_melt','melt','Spectrum · Melt']].map(([k,id,l])=>`<a class="dt" href="#p-${id}"><img src="${HQ(k)}" alt="${l}" loading="lazy"><small>${l}</small></a>`).join('')}</div>
 </div></section>
 <section class="promise"><div class="wrap pg">${[['truck','White-glove delivery','Insured, signature-on-delivery shipping to every pin code in India.'],['chat','Private concierge','A real person on WhatsApp for sizing, gifting and styling.'],['repeat','14-day exchanges','Size not right? We collect it from your door.'],['cloud','Lifetime Q vault','Your 10 TB stays with you for as long as you own the piece.']].map(([i,b,s])=>`<div>${ic(i)}<b>${b}</b><span>${s}</span></div>`).join('')}</div></section>
 ${nlBlock()}`}

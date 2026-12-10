@@ -281,3 +281,6 @@ html,body{overflow-x:clip}
 .fbrand .lq,.panel .logo .lq{width:28px!important;height:31px!important}
 .tlogo svg{width:16px;height:18px}
 @media(max-width:900px){.logo .lq{width:25px!important;height:28px!important;margin-top:-2px}}
+.dt img{object-position:50% 50%;animation-duration:18s}
+.vault .vb{background:linear-gradient(90deg,#6a1fb8 0%,#a32fc0 28%,#f2509a 52%,#e98a5a 72%,#e6b54a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(200,70,160,.4))}
+@keyframes vglow{50%{filter:drop-shadow(0 0 50px rgba(230,110,150,.55))}}
