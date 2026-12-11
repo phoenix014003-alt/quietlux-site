@@ -83,7 +83,7 @@ function qrSVG(seed=7,sz=25){let s=seed;const r=()=>(s=(s*16807)%2147483647)/214
 function card(p){return `<article class="pc" data-id="${p.id}">
  <a class="pimg qimg${p.g?' gsp':''}" href="#p-${p.id}"><img src="${TH(p)}" alt="${p.n}" loading="lazy" draggable="false"><span class="bdg">${p.q}</span>${SPIN(p)?`<span class="spinhint">${ic('rotate')}360°</span>`:''}</a>
  <button class="wl" aria-label="Add to wishlist">${ic('heart')}</button>
- <div class="pick" aria-hidden="true"><span>Select size</span><div>${SIZES.slice(0,4).map(s=>`<button data-size="${s}">${s}</button>`).join('')}</div></div>
+ 
  <div class="pinfo"><a href="#p-${p.id}"><h3>${p.n}</h3></a><div class="prow"><span class="price">${inr(p.p)}</span><span class="tb">${ic('cloud')}10 TB</span></div>
  <div class="dots"><i style="--c:${p.col[1]}" title="${p.col[0]}" class="on"></i><small>${p.col[0]} · Edition of ${p.ed}</small></div></div>
  <button class="atc">Add to basket ${ic('arrow')}</button></article>`}
@@ -156,11 +156,11 @@ function infoHTML(p,full){return `<small class="lbl">${p.q} · ${COLL[p.coll].sh
  <div class="qchip">${ic('cloud')}<span>Includes a <b>10 TB Q vault</b> · Edition of ${p.ed}</span></div>
  <p class="desc">${p.d}</p>
  <div class="opt"><div class="oh"><span>Colour: <b>${p.col[0]}</b></span></div><div class="sw"><button style="--c:${p.col[1]}" class="on" aria-label="${p.col[0]}"></button></div></div>
- <div class="opt"><div class="oh"><span>Size: <b class="szname">Select a size</b></span><button class="lnk sgbtn">Size guide</button></div><div class="sz">${SIZES.map(s=>`<button data-sz="${s}">${s}</button>`).join('')}</div><p class="szerr">Please select a size.</p></div>
+ <div class="opt onesize"><div class="oh"><span>Size: <b>One size</b></span></div><p class="osnote">One size fits all. A relaxed, oversized cut designed to drape on every frame.</p></div>
  <div class="buy"><button class="btn red big addbtn">${ic('bag')}Add to basket</button><button class="btn sq wl" aria-label="Wishlist">${ic('heart')}</button></div>
  ${full?`<button class="btn big full outline" id="buynow">Buy it now</button>
  <ul class="perks"><li>${ic('truck')}<span><b>White-glove delivery</b>Insured, pan-India</span></li><li>${ic('repeat')}<span><b>14-day exchanges</b>Free doorstep pickup</span></li><li>${ic('shield')}<span><b>Secure payment</b>UPI, cards &amp; EMI</span></li></ul>
- <div class="acc"><details open><summary>Details</summary><ul><li>Relaxed, oversized fit. True to size.</li><li>240 GSM brushed fleece with an all-over print.</li><li>Q tag sewn into the side seam.</li><li>Numbered edition, designed in India.</li></ul></details><details><summary>The Q tag</summary><p>Scan the tag to claim a private 10 TB cloud vault and membership of Q Circle. One tag, one owner.</p></details><details><summary>Care</summary><p>Cold wash inside out. Do not tumble dry. Iron on reverse, away from the print.</p></details><details><summary>Delivery &amp; exchanges</summary><p>Dispatched within 24 hours, delivered in 2 to 5 working days across India. Free exchanges within 14 days.</p></details></div>`:`<a class="more" href="#p-${p.id}">Full details ${ic('arrow')}</a>`}`}
+ <div class="acc"><details open><summary>Details</summary><ul><li>One size fits all: relaxed, oversized cut.</li><li>240 GSM brushed fleece with an all-over print.</li><li>Q tag sewn into the side seam.</li><li>Numbered edition, designed in India.</li></ul></details><details><summary>The Q tag</summary><p>Scan the tag to claim a private 10 TB cloud vault and membership of Q Circle. One tag, one owner.</p></details><details><summary>Care</summary><p>Cold wash inside out. Do not tumble dry. Iron on reverse, away from the print.</p></details><details><summary>Delivery &amp; exchanges</summary><p>Dispatched within 24 hours, delivered in 2 to 5 working days across India. Free exchanges within 14 days.</p></details></div>`:`<a class="more" href="#p-${p.id}">Full details ${ic('arrow')}</a>`}`}
 
 function pdp(id){const p=byId(id);if(!p)return notFound();const rel=P.filter(x=>x.id!==id&&x.coll===p.coll).slice(0,4);
  return `<section class="wrap pdpw"><nav class="crumb"><a href="#home">Home</a><span>/</span><a href="#shop-${p.coll}">${COLL[p.coll].sh}</a><span>/</span><b>${p.n}</b></nav>
@@ -179,7 +179,7 @@ function checkout(){if(!cart.length)return `<section class="wrap none big"><b>Yo
   <p class="cerr" id="cerr">Please fill in the highlighted fields.</p>
   <button class="btn red big full">Place order · ${inr(sub)} ${ic('arrow')}</button><p class="demo">Design preview: no payment is taken.</p>
  </form>
- <aside class="sum"><h3>Order summary</h3>${cart.map(l=>{const p=byId(l.id);return `<div class="sl"><span class="si"><img src="${TH(p)}" alt=""><b>${l.q}</b></span><div><b>${p.n}</b><small>${p.q} · Size ${l.s}</small></div><span>${inr(p.p*l.q)}</span></div>`}).join('')}
+ <aside class="sum"><h3>Order summary</h3>${cart.map(l=>{const p=byId(l.id);return `<div class="sl"><span class="si"><img src="${TH(p)}" alt=""><b>${l.q}</b></span><div><b>${p.n}</b><small>${p.q} · One size</small></div><span>${inr(p.p*l.q)}</span></div>`}).join('')}
  <div class="qsum">${ic('cloud')}<span>Unlocks <b>${cart.reduce((a,l)=>a+l.q,0)*10} TB</b> of private Q cloud</span></div>
  <div class="tl"><span>Subtotal</span><span>${inr(sub)}</span></div><div class="tl"><span>Delivery</span><span>Free</span></div><div class="tl tot"><span>Total</span><span>${inr(sub)}</span></div></aside></div></section>`}
 function done(no){return `<section class="wrap none big ok">${ic('check')}<small class="lbl">Order ${no}</small><b>Thank you. Your order is confirmed.</b><p>Your concierge will reach out on WhatsApp shortly. Your Q tag arrives with the garment, ready to claim your 10 TB.</p><a class="btn red" href="#shop">Continue shopping</a></section>`}
@@ -219,19 +219,19 @@ function initTag(){const tg=$('#tag3d'),chips=$$('#chips .chip');let ry=-20,last
   tg.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(Math.sin(t/1600)*8).toFixed(1)}px)`;
   const R=innerWidth<900?150:230;chips.forEach((c,i)=>{const th=t/5200+i*Math.PI/2,x=Math.sin(th)*R,z=Math.cos(th)*R,y=(i%2?-1:1)*(70+Math.sin(t/1800+i)*10);const d=(z/R+1)/2;c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;c.style.opacity=(.35+.65*d).toFixed(2);c.style.zIndex=z>0?3:0});
   requestAnimationFrame(loop)};requestAnimationFrame(loop);
- const io2=new IntersectionObserver(([en])=>{if(!en.isIntersecting)return;io2.disconnect();let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);$('#tbc').textContent=(10*e).toFixed(e<1?1:0);$('#qbar').style.width=(e*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io2.observe($('.qmeter'))}
+ const io2=new IntersectionObserver(([en])=>{if(!en.isIntersecting)return;io2.disconnect();let t0=null;const step=t=>{if(!$('#tbc'))return;t0??=t;const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);$('#tbc').textContent=(10*e).toFixed(e<1?1:0);$('#qbar').style.width=(e*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io2.observe($('.qmeter'))}
 function bindInfo(root,p){
- const sz=$('.sz',root);sz.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',sz).forEach(x=>x.classList.toggle('on',x===b));$('.szname',root).textContent=b.dataset.sz;$('.szerr',root).classList.remove('on')};
- const doAdd=()=>{const s=$('.sz .on',root)?.dataset.sz;if(!s){$('.szerr',root).classList.add('on');return false}addToCart(p.id,s);return true};
- $('.addbtn',root).onclick=()=>{if(doAdd())openP('#cart')};$('.sgbtn',root).onclick=()=>openP('#sizeguide');
+ 
+ const doAdd=()=>{addToCart(p.id,'OS');return true};
+ $('.addbtn',root).onclick=()=>{if(doAdd())openP('#cart')};
  const bn=$('#buynow',root);if(bn)bn.onclick=()=>{if(doAdd())location.hash='#checkout'}}
 function initPdp(id){const p=byId(id);if(!p)return;if(SPIN(p))spinner($('#pspin'),id,{speed:3});bindInfo($('.info'),p)}
 
 /* ================= cart ================= */
 function save(){store.set('ql-cart',cart);store.set('ql-wish',[...wish])}
-function addToCart(id,s){const p=byId(id);const l=cart.find(x=>x.id===id&&x.s===s);l?l.q=Math.min(5,l.q+1):cart.push({id,s,q:1});save();renderCart();toast(`${ic('check')}<span><b>${p.n}</b> · ${s} added. <i>+10 TB</i></span><a href="#checkout">Checkout</a>`);const b=$('#cn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function addToCart(id,s){const p=byId(id);const l=cart.find(x=>x.id===id&&x.s===s);l?l.q=Math.min(5,l.q+1):cart.push({id,s,q:1});save();renderCart();toast(`${ic('check')}<span><b>${p.n}</b> added. <i>+10 TB</i></span><a href="#checkout">Checkout</a>`);const b=$('#cn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 function renderCart(){const n=cart.reduce((a,l)=>a+l.q,0),sub=cart.reduce((a,l)=>a+l.q*byId(l.id).p,0);$('#cn').textContent=n;$('#cn').hidden=!n;$('#ccount').textContent=n?`(${n})`:'';$('#csub').textContent=inr(sub);$('#ctb').textContent=n*10+' TB';
- $('#citems').innerHTML=cart.length?cart.map((l,k)=>{const p=byId(l.id);return `<div class="ci"><a href="#p-${p.id}"><img src="${TH(p)}" alt=""></a><div class="cid"><a href="#p-${p.id}"><b>${p.n}</b></a><small>${p.q} · ${p.col[0]} · ${l.s}</small><div class="ciq"><div class="qtyb s"><button data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="More">+</button></div><button class="rm" data-rm="${k}">Remove</button></div></div><span class="cip">${inr(p.p*l.q)}</span></div>`}).join(''):`<div class="cempty">${ic('bag')}<b>Your basket is empty</b><p>Every piece comes with its own 10 TB Q vault.</p><a class="btn red" href="#shop">Explore the collection</a></div>`;
+ $('#citems').innerHTML=cart.length?cart.map((l,k)=>{const p=byId(l.id);return `<div class="ci"><a href="#p-${p.id}"><img src="${TH(p)}" alt=""></a><div class="cid"><a href="#p-${p.id}"><b>${p.n}</b></a><small>${p.q} · ${p.col[0]} · One size</small><div class="ciq"><div class="qtyb s"><button data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="More">+</button></div><button class="rm" data-rm="${k}">Remove</button></div></div><span class="cip">${inr(p.p*l.q)}</span></div>`}).join(''):`<div class="cempty">${ic('bag')}<b>Your basket is empty</b><p>Every piece comes with its own 10 TB Q vault.</p><a class="btn red" href="#shop">Explore the collection</a></div>`;
  $('#cfoot').hidden=!cart.length}
 $('#citems').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){const l=cart[+d.dataset.k];l.q+= +d.dataset.d;if(l.q<1)cart.splice(+d.dataset.k,1);else l.q=Math.min(5,l.q);save();renderCart();return}const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();renderCart()}});
 function syncWish(){$('#wn').textContent=wish.size;$('#wn').hidden=!wish.size;$$('[data-id] .wl').forEach(w=>{const id=w.closest('[data-id]').dataset.id;w.classList.toggle('on',wish.has(id))})}
@@ -239,10 +239,10 @@ function syncWish(){$('#wn').textContent=wish.size;$('#wn').hidden=!wish.size;$$
 /* ================= events ================= */
 document.addEventListener('click',e=>{
  const w=e.target.closest('.wl');if(w){const id=w.closest('[data-id]').dataset.id;wish.has(id)?wish.delete(id):wish.add(id);save();syncWish();toast(`${ic('heart')}<span>${wish.has(id)?'Saved to wishlist':'Removed from wishlist'}</span>`);if(location.hash==='#wishlist')route();return}
- const atc=e.target.closest('.atc');if(atc){const pc=atc.closest('.pc');$$('.pc.picking').forEach(x=>x!==pc&&x.classList.remove('picking'));pc.classList.toggle('picking');return}
+ const atc=e.target.closest('.atc');if(atc){const pc=atc.closest('.pc');addToCart(pc.dataset.id,'OS');atc.classList.add('ok');atc.innerHTML=ic('check')+'Added';setTimeout(()=>{atc.classList.remove('ok');atc.innerHTML='Add to basket '+ic('arrow')},1500);return}
  const ps=e.target.closest('.pick [data-size]');if(ps){const pc=ps.closest('.pc');addToCart(pc.dataset.id,ps.dataset.size);pc.classList.remove('picking');const a=$('.atc',pc);a.classList.add('ok');a.innerHTML=ic('check')+'Added';setTimeout(()=>{a.classList.remove('ok');a.innerHTML='Add to basket '+ic('arrow')},1500);return}
  if(!e.target.closest('.pc'))$$('.pc.picking').forEach(x=>x.classList.remove('picking'));
- if(e.target.closest('#ftsize')){e.preventDefault();openP('#sizeguide');return}
+ 
  if(e.target.closest('[data-close]'))closeAll()});
 document.addEventListener('change',e=>{if(e.target.id==='sort'){const v=e.target.value,g=$('#cgrid');const cat=(location.hash.split('-')[1]);let l=P.filter(p=>inCat(p,cat));if(v==='hl')l=[...l].sort((a,b)=>b.p-a.p);if(v==='lh')l=[...l].sort((a,b)=>a.p-b.p);g.innerHTML=l.map(card).join('');bindCardSpin(g);syncWish()}});
 document.addEventListener('submit',e=>{
