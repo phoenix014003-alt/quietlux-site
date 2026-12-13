@@ -285,19 +285,27 @@ function renderHouse(){const l=X.filter(p=>p.b===HS.id&&(!HS.c||p.c===HS.c)&&(!H
 
 
 /* ---------- Quiet Lux house: 3D ring + Q tag ---------- */
-function qlHero(){return `<section class="qhx"><img class="qhimg" src="${QB}img/g/hero.jpg" alt="Quiet Lux Velvet Palm and Lagoon Hour hoodies">
+function qlHero(){return `<section class="qhx"><img class="qhimg" src="${QB}img/g/hero.jpg" alt="Quiet Lux Velvet Palm and Neon Bay hoodies">
  <div class="qhtxt wrap"><nav class="crumb"><a href="#/">Home</a>/<a href="#/houses">Houses</a>/<span>Quiet Lux</span></nav>
  <span class="lbl">Quiet Lux · The founding house</span><h1 class="qh1">Wear<br>the cloud.</h1><p>Limited hoodies and heavyweight tees. Every piece carries a Q tag that opens a private 10 TB vault in your name.</p>
- <div class="hb"><a class="btn dk" href="#/house/ql" data-scroll="#hg">Shop the house ${ic('arrow')}</a><a class="btn gh dk2" href="#/house/ql" data-scroll="#theq">The Q tag</a></div></div>
- <div class="qhcap wrap"><span>Velvet Palm Hoodie · Lagoon Hour Hoodie</span><span>GTA 6 Exclusive Edition</span></div></section>`}
-function qlTag(){const pts=[["cloud","10 TB","A private vault, unlocked by the tag"],["shield","Encrypted","Yours alone, shared only by you"],["users","Q Circle","Membership of the owners' network"],["gem","Numbered","Every tag is unique to its piece"]];
- return `<section class="qsec" id="theq"><div class="wrap qgrid">
+ <div class="hb"><a class="btn" href="#/house/ql" data-scroll="#hg">Shop the house ${ic('arrow')}</a><a class="btn gh" href="#/house/ql" data-scroll="#theq">The Q tag</a></div></div>
+ <div class="qhcap wrap"><span>Velvet Palm Hoodie · Neon Bay Hoodie</span><span>GTA 6 Exclusive Edition</span></div></section>`}
+function qlTag(){return `<section class="qsec" id="theq"><div class="wrap qgrid">
  <div class="qtx"><span class="lbl">The Q tag</span><h2 class="h1" style="font-size:clamp(40px,4.8vw,72px)">10 TB in<br>every tag.</h2><p>Sewn inside the hem of every Quiet Lux garment is a Q tag. Scan it once and a private 10 TB vault opens in your name, for photos, files and memories. The more you collect, the more space you own.</p>
   <ol class="steps"><li><b>Scan</b><span>Point your phone camera at the Q tag.</span></li><li><b>Claim</b><span>Verify your number. The vault is now yours.</span></li><li><b>Connect</b><span>Join Q Circle, the private network for owners.</span></li></ol>
   <div class="qmeter"><div class="qm"><b id="tbc">0</b><span>TB</span></div><div class="qbar"><i id="qbar"></i></div><small>Storage unlocked by one Q tag</small></div></div>
- <div class="qphoto"><img src="${QB}img/g/tag.jpg" alt="The Q tag sewn inside a Quiet Lux hoodie" loading="lazy"><span class="qcap">Noir Spectrum Hoodie · the Q tag, inside the hem</span></div>
- </div><div class="wrap qpts">${pts.map(([i,b,s])=>`<div>${ic(i)}<b>${b}</b><span>${s}</span></div>`).join('')}</div></section>`}
+ <div class="qstage"><div class="pulse"><i></i><i></i><i></i></div><div class="qchips" id="qchips">${[["cloud","10 TB","Private vault"],["shield","Encrypted","Yours alone"],["users","Q Circle","Owners network"],["gem","No. 027","Of 111"]].map(c=>`<div class="qc">${ic(c[0])}<span><b>${c[1]}</b>${c[2]}</span></div>`).join('')}</div>
+  <div class="tag3d" id="tag3d"><div class="tbody">${[...Array(10)].map((_,i)=>`<div class="tl" style="--z:${-i*1.2}px"></div>`).join('')}
+   <div class="tf front"><div class="thole"></div><span class="tlogo"><img src="${QB}img/brand/ql-logo.png" alt="">QUIET LUX</span><div class="qr">${qrSVG(31)}<i class="laser"></i></div><div class="tfoot"><b>Q · 10 TB</b><span>No. 027 / 111</span></div></div>
+   <div class="tf back"><div class="thole"></div><span class="tlogo">Care &amp; ownership</span><p>240 GSM cotton fleece<br>Cold wash, inside out<br>Do not tumble dry</p><p>This tag is your key. Scan to claim your private 10 TB vault and join Q Circle.</p><b class="tser">QL-01-027-PALM</b></div>
+  </div></div><div class="string"></div></div>
+</div></section>`}
 function initQL(){$$('[data-scroll]').forEach(l=>l.onclick=e=>{e.preventDefault();$(l.dataset.scroll).scrollIntoView({behavior:'smooth'})});
+ const tg=$('#tag3d'),chips=$$('#qchips .qc');let ry=-20,l2=performance.now();
+ const tl=t=>{if(!tg||!document.body.contains(tg))return;const dt=Math.min(.05,(t-l2)/1000);l2=t;ry+=dt*28;const rx=-8+Math.sin(t/2200)*6;
+  tg.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(Math.sin(t/1600)*8).toFixed(1)}px)`;
+  const R=innerWidth<900?150:230;chips.forEach((c,i)=>{const th=t/5200+i*Math.PI/2,x=Math.sin(th)*R,z=Math.cos(th)*R,y=(i%2?-1:1)*(70+Math.sin(t/1800+i)*10);const d=(z/R+1)/2;c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;c.style.opacity=(.35+.65*d).toFixed(2);c.style.zIndex=z>0?3:0});
+  requestAnimationFrame(tl)};requestAnimationFrame(tl);
  const m=$('.qmeter');if(!m)return;const io2=new IntersectionObserver(([en])=>{if(!en.isIntersecting)return;io2.disconnect();let t0=null;const step=t=>{if(!$('#tbc'))return;t0??=t;const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);$('#tbc').textContent=(10*e).toFixed(e<1?1:0);$('#qbar').style.width=(e*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io2.observe(m)}
 
 /* ---------- houses index ---------- */
@@ -311,7 +319,6 @@ function pdp(id){const p=byId(id);if(!p)return notFound();sel=p.sz?null:'One siz
  let gal;
  if(p.ql){const g=[`<div class="g w gy"><img src="${GP(p.id)}" alt="${esc(p.n)}"></div>`];
   if(p.g&&p.id!=='tee')[10,28].forEach(i=>g.push(`<div class="g gy"><img loading="lazy" src="${GA(p.id+'-'+i)}" alt=""></div>`));
-  else if(p.cut&&!p.g)g.push(`<div class="g w gy"><img loading="lazy" src="${GA(p.id)}" alt=""></div>`);
   gal=g.join('')}
  else gal=`<div class="g w"><img src="${U(p.img,1500)}" alt="${esc(p.n)}"></div><div class="g z" style="--zo:50% 40%"><img loading="lazy" src="${U(p.img,1300)}" alt=""></div><div class="g z" style="--zo:35% 70%"><img loading="lazy" src="${U(p.img,1300)}" alt=""></div>`;
  const more=X.filter(x=>x.b===p.b&&x.id!==p.id).slice(0,8),also=MIX(X.filter(x=>x.c===p.c&&x.b!==p.b)).slice(0,8),look=MIX(X.filter(x=>x.b!==p.b&&x.c!==p.c)).slice(0,8);
