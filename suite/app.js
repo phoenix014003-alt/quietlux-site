@@ -9,6 +9,11 @@ const F=(k,i)=>`${QB}img/${k}/${String(i).padStart(2,'0')}.jpg`;
 const S=(k,i)=>`${QB}img/${k}/s/${String(i).padStart(2,'0')}.jpg`;
 const PH=k=>`${QB}img/sp/${k}.jpg`;
 const TH=p=>p.sample?ART(p):p.g?S(p.id,1):`${QB}img/sp/c/${p.id}.jpg`;
+const BRN=b=>b.live?'Quiet Lux':b.n;
+const BLOGO=(b,cls='')=>b.live?`<span class="blg ql ${cls}"><svg class="lq"><use href="#i-logo"/></svg></span>`:`<span class="blg ${cls}" style="--lb:${b.c.bg};--la:${b.c.a};--lf:'${b.font}'">${b.no}</span>`;
+const MIX=['cobalt','b2-1','palm','b5-3','crimson','b3-2','vortex','b4-1','neon','b6-3','ribbon','b2-3','fuchsia','b5-1','lagoon','b3-1','noirhood','b4-3','sunset','b6-1'];
+const PRB=[['u6','Under ₹6,000',p=>p.p<6000],['6to9','₹6,000 to ₹9,000',p=>p.p>=6000&&p.p<=9000],['9p','Above ₹9,000',p=>p.p>9000]];
+const LCAT={hoodies:'Hoodies',tees:'Tees',bags:'Bags',accessories:'Accessories'};
 const LINK=p=>p.sample?'#b-'+p.b:'#p-'+p.id;
 const SPIN=p=>!!(p.g||p.v);
 const P=[
@@ -54,8 +59,8 @@ const BR=[
  {id:'b5',no:'05',n:'Brand 05',font:'Playfair Display',pal:'Bordeaux & Blush',tag:'Name to be confirmed. Shown in a preview palette.',c:{bg:'#F5E7E3',fg:'#4A1022',a:'#8C1D3A',a2:'#E7A9B5',s1:'#FBF1EE',s2:'#EBD2CC'}},
  {id:'b6',no:'06',n:'Brand 06',font:'Unbounded',pal:'Chrome & Graphite',tag:'Name to be confirmed. Shown in a preview palette.',c:{bg:'#131314',fg:'#E9E9EA',a:'#C4C8CC',a2:'#6E7378',s1:'#2a2b2d',s2:'#121213'}}];
 const brById=id=>BR.find(b=>b.id===id);
-BR.filter(b=>!b.live).forEach(b=>[1,2,3,4].forEach(i=>P.push({id:b.id+'-'+i,b:b.id,sample:1,n:'Sample piece 0'+i,q:'House '+b.no+' · S/0'+i,p:[4999,6499,7999,8999][i-1],col:['Sample'],c:'sample'})));
-const CAT={hoodies:'Hoodies',tees:'Tees'};
+BR.filter(b=>!b.live).forEach(b=>[1,2,3,4].forEach(i=>P.push({id:b.id+'-'+i,b:b.id,sample:1,n:['Sample tee','Sample tote','Sample tee','Sample accessory'][i-1]+' 0'+i,q:'House '+b.no+' · S/0'+i,p:[4999,6499,7999,8999][i-1],col:['Sample'],c:['tees','bags','tees','accessories'][i-1]})));
+const CAT={hoodies:'Hoodies',tees:'Tees',bags:'Bags',accessories:'Accessories'};
 const SIZES=['S','M','L','XL','XXL'];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ic=n=>`<svg class="ico"><use href="#i-${n}"/></svg>`;
@@ -163,7 +168,7 @@ function shop(cat){const list=P.filter(p=>inCat(p,cat));const title=cat?TITLE[ca
  <section class="wrap pb"><div class="cbar"><span>${list.length} piece${list.length>1?'s':''} · each with a 10 TB Q tag</span><label class="sort">Sort<select id="sort"><option value="f">Featured</option><option value="hl">Price: high to low</option><option value="lh">Price: low to high</option></select></label></div>
  <div class="grid g3" id="cgrid">${list.map(card).join('')}</div></section>`}
 
-function infoHTML(p,full){return `<small class="lbl">${p.q} · ${COLL[p.coll].sh} · ${CAT[p.c]}</small><h1>${p.n}</h1>
+function infoHTML(p,full){return `<a class="pbrand" href="#brand-${p.b}">${BLOGO(brById(p.b))}<span>${BRN(brById(p.b))}</span><small>Visit brand store ${ic('arrow')}</small></a><small class="lbl">${p.q} · ${COLL[p.coll].sh} · ${CAT[p.c]}</small><h1>${p.n}</h1>
  <div class="pp"><b>${inr(p.p)}</b><span>Inclusive of all taxes · No-cost EMI</span></div>
  <div class="qchip">${ic('cloud')}<span>Includes a <b>10 TB Q vault</b> · Edition of ${p.ed}</span></div>
  <p class="desc">${p.d}</p>
@@ -200,26 +205,28 @@ function done(no){const o=orders.find(x=>x.no===no),hs=o?new Set(o.items.map(l=>
 /* ================= router (#name hashes) ================= */
 function route(){
  spinners.forEach(s=>s.kill());spinners=[];
- const h=(location.hash||'#suite').slice(1)||'suite';let html,v='other',br='ql';
- if(h==='suite'||h.startsWith('suite-'))html=suiteHome(),v='suite',br='suite';
- else if(h==='ql'||h==='home'||h==='the-q'||h==='studio')html=home(),v='home';
- else if(h.startsWith('b-')&&brById(h.slice(2))&&!brById(h.slice(2)).live)html=brandWorld(h.slice(2)),v='bw',br=h.slice(2);
- else if(h==='shop')html=shop(),v='shop';else if(h.startsWith('shop-'))html=shop(h.slice(5)),v='shop';
- else if(h.startsWith('p-')&&byId(h.slice(2))&&!byId(h.slice(2)).sample)html=pdp(h.slice(2)),v='p';
+ let h=(location.hash||'#suite').slice(1)||'suite';
+ const SH={'shop':'store?b=ql','shop-gta':'store?k=gta','shop-spectrum':'store?k=spectrum','shop-hoodies':'store?c=hoodies','shop-tees':'store?c=tees'};if(SH[h])h=SH[h];
+ let html,v='other',br='suite',tab='suite';
+ if(h==='suite'||h.startsWith('suite')||h==='store-brands')html=storeHome(),v='store';
+ else if(h==='store'||h.startsWith('store?'))html=listView(h),v='list';
+ else if((h.startsWith('brand-')||h.startsWith('b-'))&&brById(h.split('-')[1]))html=brandStore(h.split('-')[1]),v='list',tab=h.split('-')[1];
+ else if(h==='ql'||h==='home'||h==='the-q'||h==='studio')html=home(),v='home',br='ql',tab='ql';
+ else if(h.startsWith('p-')&&byId(h.slice(2))&&!byId(h.slice(2)).sample){const p=byId(h.slice(2));html=pdp(p.id)+pdpExtra(p);v='p';tab=p.b}
  else if(h==='wishlist')html=wishView(),v='w';
- else if(h==='checkout')html=checkout(),v='c',br='suite';
- else if(h.startsWith('done-'))html=done(h.slice(5)),v='d',br='suite';
- else if(h==='checkin')html=checkinView(),v='ci',br='suite';
- else if(h==='account')html=accountView(),v='acc',br='suite';
- else if(h==='circle')html=circleView(),v='circle',br='suite';
- else if(h==='about')html=aboutView(),v='about',br='suite';
- else html=suiteHome(),v='suite',br='suite';
- app.innerHTML=html;closeAll();setChrome(br);document.body.classList.toggle('is-home',v==='home');document.body.classList.toggle('is-suite',v==='suite');
- const aid=v==='home'&&(h==='the-q'||h==='studio')?h:v==='suite'&&h.startsWith('suite-')?h.slice(6):null,anchor=aid&&document.getElementById(aid);
+ else if(h==='checkout')html=checkout(),v='c';
+ else if(h.startsWith('done-'))html=done(h.slice(5)),v='d';
+ else if(h==='checkin')html=checkinView(),v='ci';
+ else if(h==='account')html=accountView(),v='acc';
+ else if(h==='circle')html=circleView(),v='circle';
+ else if(h==='about')html=aboutView(),v='about';
+ else html=storeHome(),v='store';
+ app.innerHTML=html;closeAll();setChrome(br,tab);document.body.classList.toggle('is-home',v==='home');document.body.classList.toggle('is-store',v==='store');
+ const aid=v==='home'&&(h==='the-q'||h==='studio')?h:h==='store-brands'?'brands':null,anchor=aid&&document.getElementById(aid);
  anchor?setTimeout(()=>anchor.scrollIntoView({behavior:'smooth'}),60):scrollTo({top:0,behavior:'instant'});
- const bb=brById(br);document.title=(h.startsWith('p-')&&byId(h.slice(2))?byId(h.slice(2)).n+' · ':'')+(br==='suite'?'QLUX · 6-in-1 Suite':bb.live?'Quiet Lux · QLUX Suite':bb.n+' · QLUX Suite');
- $$('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+h&&!x.dataset.go));
- if(v==='home')initHome();if(v==='p')initPdp(h.slice(2));if(v==='suite')initSuite();
+ const pp=h.startsWith('p-')&&byId(h.slice(2));document.title=(pp?pp.n+' · '+BRN(brById(pp.b))+' · ':'')+(br==='ql'?'Quiet Lux · QLUX':'QLUX · One store, six brands');
+ $$('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+h));
+ if(v==='home')initHome();if(v==='p')initPdp(h.slice(2));if(v==='store')initStore();if(v==='list')initList();
  bindCardSpin();syncWish();reveal();onScroll()}
 addEventListener('hashchange',route);
 
@@ -294,16 +301,16 @@ function ART(p){const b=brById(p.b),c=b.c,i=+p.id.split('-')[1];
  const tote='M26 38 H74 L78 88 H22 Z';const handle='M39 38 V30 A11 11 0 0 1 61 30 V38';
  const box='M24 30 H76 V84 H24 Z';const lid='M20 22 H80 V32 H20 Z';
  const shape=[tee,tote,tee,box][i-1],extra=i===2?`<path d="${handle}" fill="none" stroke="${c.a}" stroke-width="3"/>`:i===4?`<path d="${lid}" fill="${c.a2}"/>`:'';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125"><defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="${c.s1}"/><stop offset="1" stop-color="${c.s2}"/></radialGradient></defs><rect width="100" height="125" fill="url(#g)"/><g transform="translate(0 12)">${extra}<path d="${shape}" fill="${c.a}"/><path d="${shape}" fill="none" stroke="${c.fg}" stroke-opacity=".18" stroke-width=".6"/></g><text x="50" y="116" text-anchor="middle" font-family="monospace" font-size="5" letter-spacing="1.5" fill="${c.fg}" fill-opacity=".55">SAMPLE · ${b.no}</text></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125"><defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="${c.s1}"/><stop offset="1" stop-color="${c.s2}"/></radialGradient></defs><rect width="100" height="125" fill="url(#g)"/><g transform="translate(0 12)">${extra}<path d="${shape}" fill="${c.a}"/><path d="${shape}" fill="none" stroke="${c.fg}" stroke-opacity=".18" stroke-width=".6"/></g></svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 
-function setChrome(br){document.body.dataset.brand=br;const b=brById(br);
- $$('#bsw a[data-b]').forEach(a=>a.classList.toggle('on',a.dataset.b===br));
- const lg=$('#logo');if(br==='suite'){lg.href='#suite';lg.innerHTML=`<svg class="lq"><use href="#i-logo"/></svg><span class="sw">QLUX</span><em>6-in-1 Suite</em>`}
+function setChrome(br,tab){tab=tab||br;document.body.dataset.brand=br;const b=brById(br);
+ $$('#bsw a[data-b]').forEach(a=>a.classList.toggle('on',a.dataset.b===tab));
+ const lg=$('#logo');if(br==='suite'){lg.href='#suite';lg.innerHTML=`<svg class="lq"><use href="#i-logo"/></svg><span class="sw">QLUX</span><em>Store</em>`}
  else if(b&&b.live){lg.href='#ql';lg.innerHTML=`<svg class="lq"><use href="#i-logo"/></svg>QUIET LUX`}
  else if(b){lg.href='#b-'+b.id;lg.innerHTML=`<span class="bmk" style="--ba:${b.c.a};--bf:${b.c.bg}">${b.no}</span><span class="bwn">${b.n}</span>`}
- const nv=$('#nav');nv.innerHTML=br==='suite'?`<a href="#suite-houses">The houses</a><a href="#suite-drops">New drops</a><a href="#suite-protocol">Check-in</a><a href="#circle">Q Circle</a><a href="#about">About</a>`
+ const nv=$('#nav');nv.innerHTML=br==='suite'?`<a href="#store?s=new">New in</a><a href="#store?c=hoodies">Hoodies</a><a href="#store?c=tees">Tees</a><a href="#store?c=bags">Bags</a><a href="#store?c=accessories">Accessories</a><span class="mm"><a href="#store-brands">Brands</a><span class="mmp">${BR.map(x=>`<a href="#brand-${x.id}">${BLOGO(x)}<span><b>${BRN(x)}</b><small>${x.live?'Live now':'Opening soon'}</small></span></a>`).join('')}</span></span><a href="#circle">Q Circle</a>`
   :b&&b.live?`<a href="#shop-gta">GTA 6 Exclusive</a><a href="#shop-spectrum">Spectrum</a><a href="#shop-hoodies">Hoodies</a><a href="#shop-tees">Tees</a><a href="#the-q">The Q</a>`
   :`<a href="#b-${br}" data-go="bw-top">Overview</a><a href="#b-${br}" data-go="bw-pieces">Sample pieces</a><a href="#b-${br}" data-go="bw-wait">Waitlist</a><a href="#suite">Back to suite</a>`;
  if(b&&!b.live)document.body.style.cssText=`--bb:${b.c.bg};--bfg:${b.c.fg};--ba:${b.c.a};--ba2:${b.c.a2};--bfont:'${b.font}'`;else document.body.style.cssText='';
@@ -387,4 +394,76 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='ciform'){e.preventDefault();const f=e.target;let ok=true;$$('input[required]',f).forEach(i=>{const v=i.value.trim().length>1;i.closest('label').classList.toggle('bad',!v);if(!v)ok=false});if(!ok)return;
  user={name:f.name.value.trim(),id:f.ident.value.trim()};store.set('six-user',user);syncUser();toast(`${ic('check')}<span>Checked in as <b>${user.name}</b>. Welcome to the suite.</span>`);location.hash=cart.length?'#checkout':'#account'}},true);
 
+
+/* ================= MARKETPLACE STORE (AJIO Luxe / Myntra style) ================= */
+function mCard(p){const b=brById(p.b);return `<article class="mc" data-id="${p.id}">
+ <div class="mcw"><a class="mci${p.sample?' smp':''}" href="${LINK(p)}"><img src="${TH(p)}" alt="${p.n}" loading="lazy" draggable="false">${p.sample?'<span class="mtag">Image coming soon</span>':p.ed?`<span class="mtag">Edition of ${p.ed}</span>`:''}${SPIN(p)?`<span class="m360">${ic('rotate')}360°</span>`:''}</a>
+ <button class="wl" aria-label="Add to wishlist">${ic('heart')}</button>
+ <button class="mqa" data-add="${p.id}">${ic('bag')}Add to bag</button></div>
+ <a class="mcd" href="${LINK(p)}"><b class="mbr">${BRN(b)}</b><span class="mnm">${p.n}</span><span class="mpr">${inr(p.p)}${p.b==='ql'?'<em>+10 TB vault</em>':''}</span></a></article>`}
+function rail(title,lbl,ids,more){return `<section class="st-sec"><div class="wrap"><div class="st-h"><div><small class="lbl">${lbl}</small><h2>${title}</h2></div><div class="rnav"><button data-rail="-1" aria-label="Previous">${ic('arrow')}</button><button data-rail="1" aria-label="Next">${ic('arrow')}</button>${more?`<a class="more" href="${more}">View all ${ic('arrow')}</a>`:''}</div></div>
+ <div class="rail">${ids.map(byId).filter(Boolean).map(mCard).join('')}</div></div></section>`}
+function storeHome(){const ql=BR[0];
+ const slides=[
+  {k:'spectrum',cls:'s1',kick:'Quiet Lux · Collection 02',t:'Spectrum',d:'19 hoodies and heavyweight tees, sprayed in the colours of the Q tag. Each an edition of 199.',cta:'Shop Spectrum',href:'#store?k=spectrum',imgs:['fuchsia','cobalt','lime']},
+  {k:'gta',cls:'s2',kick:'Quiet Lux · Collection 01',t:'GTA 6 Exclusive',d:'Five numbered pieces drawn from neon nights and sunset boulevards. Strictly limited.',cta:'Shop the edition',href:'#store?k=gta',imgs:['neon','palm','sunset']},
+  {k:'houses',cls:'s3',kick:'New on QLUX',t:'Five more houses',d:'Five more labels are joining the store. Same check-in, same bag, one checkout.',cta:'Meet the brands',href:'#store-brands',imgs:[]}];
+ return `<section class="hb" id="hb"><div class="hbs">${slides.map((s,i)=>`<div class="hbi ${s.cls}${i?'':' on'}" data-k="${i}"><div class="wrap hbg"><div class="hbt"><small>${s.kick}</small><h1>${s.t}</h1><p>${s.d}</p><a class="btn ${i===2?'red':'light'} big" href="${s.href}">${s.cta} ${ic('arrow')}</a></div>
+  <div class="hba">${s.imgs.length?s.imgs.map((k,j)=>`<img class="hbc c${j}" src="${CUT(k)}" alt="">`).join(''):`<div class="hbbars">${BR.slice(1).map(b=>`<a href="#brand-${b.id}" style="--bb:${b.c.bg};--ba:${b.c.a};--bf:'${b.font}'"><b>${b.no}</b><span>${b.n}</span></a>`).join('')}</div>`}</div></div></div>`).join('')}</div>
+  <div class="hbd">${slides.map((s,i)=>`<button data-hb="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}"><i></i></button>`).join('')}</div></section>
+ <section class="st-sec" id="brands"><div class="wrap"><div class="st-h"><div><small class="lbl">Six labels, one store</small><h2>Shop by brand</h2></div></div>
+  <div class="brow">${BR.map(b=>`<a class="bt${b.live?' live':''}" href="#brand-${b.id}" style="--bb:${b.c.bg};--bf:${b.c.fg};--ba:${b.c.a};--bfont:'${b.font}'">${b.live?`<img src="${CUT('cobalt')}" alt=""><span class="bt-n pxw">QUIET LUX</span>`:`<span class="bt-num">${b.no}</span><span class="bt-n">${b.n}</span>`}<small>${b.live?P.filter(p=>p.b==='ql').length+' pieces':'Opening soon'}</small></a>`).join('')}</div></div></section>
+ <section class="st-sec"><div class="wrap"><div class="st-h"><div><small class="lbl">Shop by category</small><h2>What are you looking for?</h2></div></div>
+  <div class="ctl">${[['hoodies','Hoodies',TH(byId('cobalt'))],['tees','Tees',TH(byId('crimson'))],['bags','Bags',TH(byId('b3-2'))],['accessories','Accessories',TH(byId('b4-4'))]].map(([c,l,img])=>`<a href="#store?c=${c}"><img src="${img}" alt="" loading="lazy"><span><b>${l}</b><small>${P.filter(p=>p.c===c).length} pieces ${ic('arrow')}</small></span></a>`).join('')}</div></div></section>
+ ${rail('Trending across the store','Every brand, one bag',MIX.slice(0,12),'#store')}
+ <section class="st-sec"><div class="wrap"><div class="spot"><a class="spot-b" href="#brand-ql"><small>Brand spotlight</small><b class="pxw">QUIET LUX</b><p>Numbered streetwear with a private 10 TB vault sewn into every tag.</p><span class="btn light">Visit the brand store ${ic('arrow')}</span><img src="${CUT('ultra')}" alt=""></a>
+  <div class="spot-g">${['ribbon','wave','melt','onyx'].map(byId).map(mCard).join('')}</div></div></div></section>
+ <section class="st-sec"><div class="wrap"><div class="st-h"><div><small class="lbl">Just landed</small><h2>New in</h2></div><a class="more" href="#store?s=new">Shop new in ${ic('arrow')}</a></div>
+  <div class="mgrid">${MIX.slice(8,20).map(byId).map(mCard).join('')}</div></div></section>
+ <section class="su-circle"><div class="wrap"><div class="su-cin"><small class="su-k light">Q Circle</small><h2>First in line,<br>for every brand.</h2><p>Members get 48-hour early access to new editions across the whole store, plus a personal concierge on WhatsApp.</p><a class="btn light" href="#circle">Join Q Circle ${ic('arrow')}</a></div><div class="su-cq">${qrSVG(77)}</div></div></section>
+ <section class="su-trust"><div class="wrap">${[['users','One check-in','One account for every brand'],['bag','One bag, one checkout','Mix brands, pay once'],['truck','White-glove delivery','Insured, pan-India'],['repeat','Easy exchanges','Doorstep pickup']].map(([i,t,d])=>`<div>${ic(i)}<b>${t}</b><small>${d}</small></div>`).join('')}</div></section>`}
+function initStore(){const sl=$$('.hbi'),ds=$$('.hbd button');let k=0,t;const go=i=>{k=(i+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j===k));ds.forEach((d,j)=>d.classList.toggle('on',j===k))};
+ const auto=()=>{clearInterval(t);t=setInterval(()=>{if(!document.body.contains(sl[0]))return clearInterval(t);go(k+1)},5500)};auto();
+ ds.forEach(d=>d.onclick=()=>{go(+d.dataset.hb);auto()})}
+
+/* listing */
+function parseQ(h){const q={b:[],c:[],k:'',pr:[],s:''};const qs=(h.split('?')[1]||'');qs.split('&').forEach(kv=>{const [k,v]=kv.split('=');if(!v)return;if(k==='b'||k==='c'||k==='pr')q[k]=v.split(',');else q[k]=decodeURIComponent(v)});return q}
+function filtered(q){let l=P.filter(p=>(!q.b.length||q.b.includes(p.b))&&(!q.c.length||q.c.includes(p.c))&&(!q.k||p.coll===q.k)&&(!q.pr.length||PRB.some(([id,,f])=>q.pr.includes(id)&&f(p))));
+ if(q.s==='lh')l=[...l].sort((a,b)=>a.p-b.p);else if(q.s==='hl')l=[...l].sort((a,b)=>b.p-a.p);else if(q.s==='new')l=[...l].reverse();else{const o=MIX;l=[...l].sort((a,b)=>{const x=o.indexOf(a.id),y=o.indexOf(b.id);return (x<0?99:x)-(y<0?99:y)})}
+ return l}
+function listView(h,lock){const q=parseQ(h);if(lock)q.b=[lock];const title=lock?BRN(brById(lock)):q.k?COLL[q.k].n:q.c.length===1?LCAT[q.c[0]]:q.s==='new'?'New in':'All products';
+ const box=(name,val,label,n,on)=>`<label class="fck"><input type="checkbox" name="${name}" value="${val}"${on?' checked':''}><i></i><span>${label}</span><small>${n}</small></label>`;
+ const base=P.filter(p=>!lock||p.b===lock);
+ return `<section class="lv"><div class="wrap"><nav class="crumb"><a href="#suite">Home</a><span>/</span>${lock?`<a href="#store">Brands</a><span>/</span>`:''}<b>${title}</b></nav>
+ <div class="lvh"><h1>${title}</h1><span id="lvc"></span></div>
+ <div class="lvg"><aside class="flt" id="flt" data-lock="${lock||''}"><div class="flh"><b>Filters</b><button type="button" data-clear>Clear all</button></div>
+  ${lock?'':`<fieldset><legend>Brand</legend>${BR.map(b=>box('b',b.id,BRN(b),P.filter(p=>p.b===b.id).length,q.b.includes(b.id))).join('')}</fieldset>`}
+  <fieldset><legend>Category</legend>${Object.entries(LCAT).filter(([c])=>base.some(p=>p.c===c)).map(([c,l])=>box('c',c,l,base.filter(p=>p.c===c).length,q.c.includes(c))).join('')}</fieldset>
+  ${(!lock||lock==='ql')?`<fieldset><legend>Collection</legend>${Object.entries(COLL).map(([k,v])=>`<label class="fck"><input type="radio" name="k" value="${k}"${q.k===k?' checked':''}><i class="r"></i><span>${v.sh}</span><small>${P.filter(p=>p.coll===k).length}</small></label>`).join('')}<label class="fck"><input type="radio" name="k" value=""${q.k?'':' checked'}><i class="r"></i><span>Any</span></label></fieldset>`:''}
+  <fieldset><legend>Price</legend>${PRB.map(([id,l,f])=>box('pr',id,l,base.filter(f).length,q.pr.includes(id))).join('')}</fieldset>
+  <button type="button" class="btn red full fdone" data-close-flt>Show results</button></aside>
+ <div><div class="lvbar"><button type="button" class="fbtn" data-open-flt>${ic('repeat')}Filters</button><div class="chips2" id="achips"></div><label class="srt">Sort by<select id="lsort"><option value="">Recommended</option><option value="new"${q.s==='new'?' selected':''}>What's new</option><option value="lh"${q.s==='lh'?' selected':''}>Price: low to high</option><option value="hl"${q.s==='hl'?' selected':''}>Price: high to low</option></select></label></div>
+ <div class="mgrid g4" id="mgrid"></div></div></div></div></section>`}
+function readQ(){const f=$('#flt');const q={b:[],c:[],k:'',pr:[],s:$('#lsort').value};$$('input:checked',f).forEach(i=>{if(i.name==='k')q.k=i.value;else q[i.name].push(i.value)});if(f.dataset.lock)q.b=[f.dataset.lock];return q}
+function renderList(push){const q=readQ(),l=filtered(q),f=$('#flt');$('#mgrid').innerHTML=l.length?l.map(mCard).join(''):`<div class="none"><b>No products match</b><button class="btn red" data-clear>Clear filters</button></div>`;
+ $('#lvc').textContent=l.length+' product'+(l.length===1?'':'s');
+ const ch=[...q.b.filter(()=>!f.dataset.lock).map(b=>['b',b,BRN(brById(b))]),...q.c.map(c=>['c',c,LCAT[c]]),...(q.k?[['k',q.k,COLL[q.k].sh]]:[]),...q.pr.map(x=>['pr',x,PRB.find(r=>r[0]===x)[1]])];
+ $('#achips').innerHTML=ch.map(([n,v,l])=>`<button type="button" data-unf="${n}:${v}">${l}${ic('x')}</button>`).join('');
+ syncWish();
+ if(push){const base=location.hash.split('?')[0];const parts=[];if(!f.dataset.lock&&q.b.length)parts.push('b='+q.b.join(','));if(q.c.length)parts.push('c='+q.c.join(','));if(q.k)parts.push('k='+q.k);if(q.pr.length)parts.push('pr='+q.pr.join(','));if(q.s)parts.push('s='+q.s);history.replaceState(null,'',base+(parts.length?'?'+parts.join('&'):''))}}
+function initList(){renderList();const f=$('#flt');f.addEventListener('change',()=>renderList(1));$('#lsort').addEventListener('change',()=>renderList(1))}
+function brandStore(id){const b=brById(id);
+ const ban=b.live?`<section class="bs-ban ql"><div class="wrap bs-g"><div>${BLOGO(b,'xl')}<small>Brand store · House 01</small><h1 class="pxw">QUIET LUX</h1><p>Numbered, limited-edition hoodies and heavyweight tees. A private 10 TB vault sewn into every tag.</p><div class="bs-cta"><a class="btn light" href="#ql">Enter the 3D flagship ${ic('arrow')}</a><a class="btn ghost-l" href="#the-q">How the Q tag works</a></div></div><div class="bs-img"><img src="${CUT('palm')}" alt=""><img src="${CUT('cobalt')}" alt=""></div></div></section>`
+ :`<section class="bs-ban" style="--bb:${b.c.bg};--bf:${b.c.fg};--ba:${b.c.a};--bfont:'${b.font}'"><div class="wrap bs-g"><div>${BLOGO(b,'xl')}<small>Brand store · House ${b.no} · Opening soon</small><h1>${b.n}</h1><p>Name, story and products to be confirmed by the client. Shown with placeholder products and a preview palette, so you can see how a brand store sits inside QLUX.</p><div class="bs-cta"><button class="btn bs-b" data-go="bs-wait">Join the waitlist</button></div></div><div class="bs-num">${b.no}</div></div></section>`;
+ return ban+listView('store',id)+(b.live?'':`<section class="wrap" id="bs-wait"><div class="nlc"><div><small class="lbl">Waitlist</small><h2>Be first when ${b.n} opens.</h2><p>Q Circle members get 48 hours' early access.</p></div><form class="nlf" id="nl"><input type="email" required placeholder="Your email" aria-label="Email"><button class="btn red">Notify me</button></form><div class="nlok">${ic('check')}You're on the list.</div></div></section>`)}
+function pdpExtra(p){const b=brById(p.b);return rail('You may also like','Across the store',MIX.filter(x=>x!==p.id&&byId(x)?.b!==p.b).slice(0,10),'#store')}
+
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-rail]');if(r){const rl=r.closest('.st-sec').querySelector('.rail');rl.scrollBy({left:+r.dataset.rail*rl.clientWidth*.8,behavior:'smooth'});return}
+ const u=e.target.closest('[data-unf]');if(u){const [n,v]=u.dataset.unf.split(':');const i=$(`#flt input[name="${n}"][value="${v}"]`);if(i){i.checked=false;if(n==='k')$('#flt input[name="k"][value=""]').checked=true}renderList(1);return}
+ if(e.target.closest('[data-clear]')&&$('#flt')){$$('#flt input').forEach(i=>i.checked=i.name==='k'&&i.value==='');renderList(1);return}
+ if(e.target.closest('[data-open-flt]')){$('#flt').classList.add('open');document.body.classList.add('lock');return}
+ if(e.target.closest('[data-close-flt]')){$('#flt').classList.remove('open');document.body.classList.remove('lock');return}});
+
+$('#hsearch').onclick=()=>{openP('#search');srch($('#sq').value)};
 }
