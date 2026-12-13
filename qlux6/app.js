@@ -179,7 +179,7 @@ const EDITS={
 const PIMG=(p,w=700)=>p.ql?(p.g?S(p.id,1):`${QB}img/sp/c/${p.id}.jpg`):U(p.img,w);
 const LT=p=>p.ql?' lt':'';
 const BLANK='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#111"/></svg>');
-document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.dataset.brk){t.dataset.brk=1;t.classList.add('brk')}},true);
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.dataset.brk){t.dataset.brk=1;t.classList.add('brk');t.parentElement&&t.parentElement.classList.add('nophoto')}},true);
 
 /* ---------- state ---------- */
 let bag=store.get('qx-bag',[]).filter(l=>byId(l.id)),wish=new Set(store.get('qx-wish',[]).filter(byId)),user=store.get('qx-user',null);
@@ -187,7 +187,7 @@ const save=()=>{store.set('qx-bag',bag);store.set('qx-wish',[...wish])};
 
 /* ---------- card ---------- */
 function card(p){const h=HB[p.b];return `<article class="pc${p.ql?' qlc':''}" data-id="${p.id}">
- <a class="pci" href="#/p/${p.id}"><img loading="lazy" src="${PIMG(p)}" alt="${esc(p.n)}">${p.ql&&p.coll==='gta'?'<span class="tg">Limited</span>':p.new?'<span class="tg">New</span>':''}</a>
+ <a class="pci" href="#/p/${p.id}" data-h="${h.n}"><img loading="lazy" src="${PIMG(p)}" alt="${esc(p.n)}">${p.ql&&p.coll==='gta'?'<span class="tg">Limited</span>':p.new?'<span class="tg">New</span>':''}</a>
  <button class="wl${wish.has(p.id)?' on':''}" data-w="${p.id}" aria-label="Save to wishlist">${ic('heart')}</button>
  ${p.sz?'':`<button class="qad" data-add="${p.id}">Add to bag</button>`}
  <a class="pcm" href="#/p/${p.id}"><span class="pcb">${h.n}</span><span class="pcn">${esc(p.n)}</span><span class="pcp">${inr(p.p)}</span></a></article>`}

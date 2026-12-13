@@ -585,3 +585,6 @@ img.brk{opacity:0}
  .fwm{margin-top:56px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.nophoto{background:linear-gradient(135deg,#141414,#0b0b0b)!important}
+.pci.nophoto::after{content:attr(data-h) ' · Photo coming soon';position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-family:var(--px);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#555}
