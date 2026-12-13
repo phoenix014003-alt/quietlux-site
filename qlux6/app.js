@@ -94,7 +94,7 @@ const WM=(id,cls='')=>`<span class="wm wm-${id} ${cls}">${HB[id].wm}</span>`;
 const C={hoodies:{n:'Hoodies',q:'cut/palm'},tees:{n:'Tees & Shirts',u:'1624970415682-3f99fae61a94'},jackets:{n:'Jackets & Coats',u:'1676716105765-e19fe6a01851'},ethnic:{n:'Ethnic',u:'1770359993283-a2c2f386584e'},
  footwear:{n:'Footwear',u:'1777987601431-8d27d2039cc4'},watches:{n:'Watches',u:'1524805444758-089113d48a6d'},bags:{n:'Bags',u:'1598532163257-ae3c6b2524b6'},wallets:{n:'Wallets',u:'1601592996763-f05c9c80a7f1'},fragrance:{n:'Fragrance',u:'1594035910387-fea47794261f'}};
 const CK=Object.keys(C);
-const catImg=(k,w=600)=>C[k].q?CUT('palm'):U(C[k].u,w);
+const catImg=(k,w=600)=>C[k].q?`${QB}img/g/c/palm.jpg`:U(C[k].u,w);
 
 /* ---------- products ---------- */
 const X=[];
@@ -176,7 +176,8 @@ const EDITS={
  gift:{n:'Gifts under ₹15,000',d:'Considered gifts from every house.',pr:'0-15000',img:['1594035910387-fea47794261f','1614330316567-11d8e572db16']}};
 
 /* ---------- images ---------- */
-const PIMG=(p,w=700)=>p.ql?(p.g?S(p.id,1):`${QB}img/sp/c/${p.id}.jpg`):U(p.img,w);
+const GC=id=>`${QB}img/g/c/${id}.jpg`,GP=id=>`${QB}img/g/p/${id}.jpg`,GA=k=>`${QB}img/g/a/${k}.jpg`;
+const PIMG=(p,w=700)=>p.ql?GC(p.id):U(p.img,w);
 const LT=p=>p.ql?' lt':'';
 const BLANK='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#111"/></svg>');
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.dataset.brk){t.dataset.brk=1;t.classList.add('brk');t.parentElement&&t.parentElement.classList.add('nophoto')}},true);
@@ -187,7 +188,7 @@ const save=()=>{store.set('qx-bag',bag);store.set('qx-wish',[...wish])};
 
 /* ---------- card ---------- */
 function card(p){const h=HB[p.b];return `<article class="pc${p.ql?' qlc':''}" data-id="${p.id}">
- <a class="pci" href="#/p/${p.id}" data-h="${h.n}"><img loading="lazy" src="${PIMG(p)}" alt="${esc(p.n)}">${p.ql&&p.coll==='gta'?'<span class="tg lim">Limited</span>':p.new?'<span class="tg">New</span>':''}</a>
+ <a class="pci" href="#/p/${p.id}" data-h="${h.n}"><img loading="lazy" src="${PIMG(p)}" alt="${esc(p.n)}">${p.ql&&p.coll==='gta'?'<span class="tg">Limited</span>':p.new?'<span class="tg">New</span>':''}</a>
  <button class="wl${wish.has(p.id)?' on':''}" data-w="${p.id}" aria-label="Save to wishlist">${ic('heart')}</button>
  ${p.sz?'':`<button class="qad" data-add="${p.id}">Add to bag</button>`}
  <a class="pcm" href="#/p/${p.id}"><span class="pcb">${h.n}</span><span class="pcn">${esc(p.n)}</span><span class="pcp">${inr(p.p)}</span></a></article>`}
@@ -197,19 +198,19 @@ function rail(id,list){return `<div class="rail" id="${id}">${list.map(card).joi
 /* ---------- home ---------- */
 const SLIDES=[
  {k:'tri',img:['1603189343302-e603f7add05a','1587115924362-622c3fa065bd','1675877879221-871aa9f7c314'],l:'Quiet Lux+ · Six houses',h:'Six houses. One address.',p:'Streetwear, outerwear, watches, occasion wear, leather and fragrance. One bag, one check-out.',cta:['Explore the houses','#/houses']},
- {k:'ql',l:'Quiet Lux · Spectrum',h:'A vault in every tag.',p:'Nineteen sprayed and blended pieces. Each carries a Q tag that opens a private 10 TB cloud vault.',cta:['Shop Quiet Lux','#/house/ql']},
+ {k:'ql',l:'Quiet Lux · The founding house',h:'Wear the cloud.',p:'Limited hoodies and heavyweight tees. Every piece carries a Q tag that opens a private 10 TB vault.',cta:['Shop Quiet Lux','#/house/ql']},
  {k:'one',img:['1744804298516-991bf12847c8'],l:'Saanjh · Occasion',h:'Wedding season, quietly.',p:'Hand-finished sherwanis and silk sarees for the evenings that matter.',cta:['Shop the edit','#/shop?e=wed']},
  {k:'one',img:['1766595898967-22c61e0be796'],l:'Meridian · Watches',h:'Made to be kept.',p:'Chronographs, divers and dress watches with clean dials and honest materials.',cta:['Shop watches','#/shop?c=watches']}];
-function slide(s,i){const bg=s.k==='ql'?`<div class="flt3"><img src="${CUT('cobalt')}" alt=""><img src="${CUT('palm')}" alt=""><img src="${CUT('fuchsia')}" alt=""></div>`:`<div class="bg ${s.k==='tri'?'tri':''}">${s.img.map((u,j)=>`<img src="${U(u,s.k==='tri'?(j==1?1100:800):2000)}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div>`;
+function slide(s,i){const bg=s.k==='ql'?`<div class="bg"><img src="${QB}img/g/hero.jpg" alt="Quiet Lux hoodies" loading="lazy"></div>`:`<div class="bg ${s.k==='tri'?'tri':''}">${s.img.map((u,j)=>`<img src="${U(u,s.k==='tri'?(j==1?1100:800):2000)}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div>`;
  return `<div class="sl${i?'':' on'}${s.k==='ql'?' qlsl':''}">${bg}<div class="slc"><div class="wrap"><span class="lbl t">${s.l}</span><h2 class="h1 t">${s.h}</h2><p class="t">${s.p}</p><a class="btn t" href="${s.cta[1]}">${s.cta[0]} ${ic('arrow')}</a></div></div></div>`}
 function home(){
  const newIn=MIX(X.filter(p=>p.new)).slice(0,16);
- const win=['palm','neon','lagoon','sunset','tee'];
+ const win=['palm','lagoon','cobalt','crimson','melt'];
  return `<section class="hero" id="hero">${SLIDES.map(slide).join('')}
  <div class="hctl wrap"><div class="hbars">${SLIDES.map((s,i)=>`<button data-s="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}"><i></i></button>`).join('')}</div><div class="harr"><button class="pv" data-sd="-1" aria-label="Previous">${ic('arrow')}</button><button data-sd="1" aria-label="Next">${ic('arrow')}</button></div></div></section>
 
  <section class="sec"><div class="wrap"><div class="sh rv"><div><span class="lbl">The houses</span><h2 class="h2">Shop by house</h2></div><a class="lnk" href="#/houses">All six houses ${ic('arrow')}</a></div>
- <div class="hgrid">${H.map((h,i)=>`<a class="ht rv${h.real?' qlt':''}" href="#/house/${h.id}"><span class="htn">0${i+1}</span><img loading="lazy" src="${h.real?CUT('palm'):U(h.img,900)}" alt="${h.n}"><div class="htx"><div>${WM(h.id)}<small>${h.tag}</small></div>${ic('arrow')}</div></a>`).join('')}</div></div></section>
+ <div class="hgrid">${H.map((h,i)=>`<a class="ht rv${h.real?' qlt':''}" href="#/house/${h.id}"><span class="htn">0${i+1}</span><img loading="lazy" src="${h.real?GP('palm'):U(h.img,900)}" alt="${h.n}"><div class="htx"><div>${WM(h.id)}<small>${h.tag}</small></div>${ic('arrow')}</div></a>`).join('')}</div></div></section>
 
  <section class="sec tight line"><div class="wrap"><div class="sh rv"><div><span class="lbl">Categories</span><h2 class="h2">Shop by category</h2></div><a class="lnk" href="#/shop">Shop everything ${ic('arrow')}</a></div>
  <div class="cgrid rv">${CK.map(k=>`<a class="ct" href="#/shop?c=${k}"><div class="ci2${C[k].q?' lt':''}"><img loading="lazy" src="${catImg(k,500)}" alt="${C[k].n}"></div><span>${C[k].n}</span></a>`).join('')}</div></div></section>
@@ -217,10 +218,10 @@ function home(){
  <section class="sec line"><div class="wrap"><div class="sh rv"><div><span class="lbl">Across all houses</span><h2 class="h2">New in</h2></div>${railNav('r-new')}</div>${rail('r-new',newIn)}</div></section>
 
  <section class="sec tight"><div class="wrap"><div class="win rv">
-  <div class="wst"><div class="spin" id="wspin"><canvas></canvas></div><div class="wcap"><span>${ic('rotate')}360° studio render</span><span id="wnm">${byId('palm').n}</span></div></div>
-  <div class="wtx">${WM('ql')}<span class="lbl">The window · GTA 6 Exclusive Edition</span><h2 class="h2">Five numbered pieces.</h2>
-   <p>Neon nights and sunset boulevards, placement-printed on 240 GSM brushed fleece. Strictly limited, and every piece is one size.</p>
-   <div class="wthumbs">${win.map((k,i)=>`<button data-win="${k}" class="${i?'':'on'}" aria-label="${byId(k).n}"><img src="${CUT(k)}" alt=""></button>`).join('')}</div>
+  <div class="wst"><img id="wimg" src="${GP('palm')}" alt=""><div class="wcap"><span>Studio render</span><span id="wnm">${byId('palm').n}</span></div></div>
+  <div class="wtx">${WM('ql')}<span class="lbl">The window · Two collections</span><h2 class="h2">Numbered, not mass-made.</h2>
+   <p>GTA 6 Exclusive Edition and Spectrum: 24 pieces on 240 GSM brushed fleece and heavyweight cotton. Strictly limited, and every piece is one size.</p>
+   <div class="wthumbs">${win.map((k,i)=>`<button data-win="${k}" class="${i?'':'on'}" aria-label="${byId(k).n}"><img src="${GC(k)}" alt=""></button>`).join('')}</div>
    <div class="vault"><div class="qr">${qrSVG(11)}</div><div><b>10 TB</b><span>A private cloud vault, unlocked by the Q tag sewn into every Quiet Lux piece.</span></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="wbuy" href="#/p/palm">Shop this piece ${ic('arrow')}</a><a class="btn gh" href="#/house/ql">The house</a></div>
    <small class="tmk">GTA is a trademark of Rockstar Games. This edition is fan-inspired and not affiliated with Rockstar.</small></div></div></div></section>
@@ -240,7 +241,7 @@ function home(){
  <section class="sec tight line"><div class="wrap"><div class="sh rv"><div><span class="lbl">Edits</span><h2 class="h2">Curated across houses</h2></div></div>
  <div class="edits">${Object.entries(EDITS).map(([k,e])=>`<a class="ed rv" href="#/shop?e=${k}"><div class="im">${e.img.map(u=>`<img loading="lazy" src="${U(u,700)}" alt="">`).join('')}</div><span class="lbl">Edit</span><h3 class="h3">${e.n}</h3><span class="lnk">Shop the edit ${ic('arrow')}</span></a>`).join('')}</div></div></section>
 
- <section class="band"><div class="wrap bandi"><div><span class="lbl">Q Circle</span><h2 class="h2">Check in for <em>first access.</em></h2><p>Members hear about drops, private previews and house events before anyone else. One account works across all six houses.</p></div>
+ <section class="band"><div class="wrap bandi"><div><span class="lbl">Q Circle</span><h2 class="h2">Check in for first access.</h2><p>Members hear about drops, private previews and house events before anyone else. One account works across all six houses.</p></div>
  <div><form id="nl"><input type="email" required placeholder="Your email address" aria-label="Email"><button>Join ${ic('arrow')}</button></form><small>No spam. Unsubscribe anytime.</small></div></div></section>
  ${trust()}`}
 const trust=()=>`<div class="wrap"><div class="trust">${[['truck','Free shipping','Across India, on every order'],['repeat','Easy returns','Simple returns, by house'],['shield','Secure checkout','Encrypted, one payment'],['gem','Authentic','Direct from each house']].map(([i,b,s])=>`<div>${ic(i)}<div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div></div>`;
@@ -278,59 +279,39 @@ function house(id){const h=HB[id];if(!h)return notFound();const l=X.filter(p=>p.
  const ban=h.real?qlHero():`<section class="hban"><img src="${U(h.img,2000)}" alt=""><div class="hbc wrap"><nav class="crumb"><a href="#/">Home</a>/<a href="#/houses">Houses</a>/<span>${h.n}</span></nav><span class="lbl">${h.tag}</span>${WM(id)}<p>${h.about}</p></div></section>`;
  return `${ban}${h.real?qlTag():''}
  <section class="wrap" style="padding-bottom:110px"><div class="hbar"><div class="chips" id="hc"><button class="chip on" data-hc="">All · ${l.length}</button>${cats.map(c=>`<button class="chip" data-hc="${c}">${C[c].n} · ${l.filter(p=>p.c===c).length}</button>`).join('')}${id==='ql'?Object.entries(COLL).map(([k,c])=>`<button class="chip" data-hcl="${k}">${c.sh}</button>`).join(''):''}</div><a class="lnk" href="#/shop?b=${id}">Filter & sort ${ic('arrow')}</a></div>
- ${id==='ql'?`<div class="flag rv"><div><span class="lbl">Flagship</span><h3 class="h3" style="margin-top:10px">Visit the Quiet Lux flagship</h3><p>The full Quiet Lux experience: the 3D ring, the 10 TB vault and the 360° studio for every piece.</p></div><a class="btn gh" href="https://quietlux-akshar-1660.vercel.app" target="_blank" rel="noopener">Open flagship ${ic('arrow')}</a></div>`:''}
+ ${id==='ql'?`<div class="flag rv"><div><span class="lbl">Flagship</span><h3 class="h3" style="margin-top:10px">Visit the Quiet Lux flagship</h3><p>The full Quiet Lux experience, with every piece in a 360° studio and the story of the 10 TB vault.</p></div><a class="btn gh" href="https://quietlux-akshar-1660.vercel.app" target="_blank" rel="noopener">Open flagship ${ic('arrow')}</a></div>`:''}
  <div class="grid" id="hg" style="scroll-margin-top:140px">${l.map(card).join('')}</div></section>`}
 function renderHouse(){const l=X.filter(p=>p.b===HS.id&&(!HS.c||p.c===HS.c)&&(!HS.cl||p.coll===HS.cl));$('#hg').innerHTML=l.map(card).join('');reveal()}
 
 
 /* ---------- Quiet Lux house: 3D ring + Q tag ---------- */
-function qlHero(){const h=byId('palm');return `<section class="qhx" id="qhero"><div class="qhbg"></div><div class="qhword" aria-hidden="true">QUIET LUX</div>
- <div class="ringwrap"><div class="ring" id="ring">${RING.map(byId).map(p=>`<a class="ri" href="#/p/${p.id}" data-id="${p.id}"><img src="${CUT(p.id)}" alt="${esc(p.n)}" draggable="false"></a>`).join('')}</div></div><div class="qhfloor"></div>
- <div class="qhtxt wrap"><nav class="crumb"><a href="#/">Home</a>/<a href="#/houses">Houses</a>/<span>Quiet Lux</span></nav><span class="lbl">Quiet Lux · Wear the cloud · Two collections</span><h1 class="hv"><span class="va">A private</span><span class="vb">10<i> </i>TB</span><span class="vc">vault in every tag.</span></h1><p>Scan the Q tag sewn into every piece and the vault is yours. Two collections, 24 numbered pieces, from ₹5,555.</p>
- <div class="hb"><a class="btn gr" href="#/house/ql" data-scroll="#hg">Shop the house ${ic('arrow')}</a><a class="btn gh" href="#/house/ql" data-scroll="#theq">Discover the Q</a></div></div>
- <div class="hxnow" id="hxnow"><span class="lbl" id="nowC">In focus</span><b id="nowN">${h.n}</b><span id="nowP">${h.q} · ${inr(h.p)}</span></div></section>`}
-function qlTag(){return `<section class="qsec" id="theq"><div class="wrap qgrid">
- <div class="qtx"><span class="lbl">The Q</span><h2 class="h1" style="font-size:clamp(40px,4.8vw,72px)">10 TB in<br>every tag.</h2><p>Sewn into the side seam of every Quiet Lux garment is a Q tag. Scan it once and a private 10 TB vault opens in your name, for photos, files and memories. The more you collect, the more space you own.</p>
+function qlHero(){return `<section class="qhx"><img class="qhimg" src="${QB}img/g/hero.jpg" alt="Quiet Lux Velvet Palm and Lagoon Hour hoodies">
+ <div class="qhtxt wrap"><nav class="crumb"><a href="#/">Home</a>/<a href="#/houses">Houses</a>/<span>Quiet Lux</span></nav>
+ <span class="lbl">Quiet Lux · The founding house</span><h1 class="qh1">Wear<br>the cloud.</h1><p>Limited hoodies and heavyweight tees. Every piece carries a Q tag that opens a private 10 TB vault in your name.</p>
+ <div class="hb"><a class="btn dk" href="#/house/ql" data-scroll="#hg">Shop the house ${ic('arrow')}</a><a class="btn gh dk2" href="#/house/ql" data-scroll="#theq">The Q tag</a></div></div>
+ <div class="qhcap wrap"><span>Velvet Palm Hoodie · Lagoon Hour Hoodie</span><span>GTA 6 Exclusive Edition</span></div></section>`}
+function qlTag(){const pts=[["cloud","10 TB","A private vault, unlocked by the tag"],["shield","Encrypted","Yours alone, shared only by you"],["users","Q Circle","Membership of the owners' network"],["gem","Numbered","Every tag is unique to its piece"]];
+ return `<section class="qsec" id="theq"><div class="wrap qgrid">
+ <div class="qtx"><span class="lbl">The Q tag</span><h2 class="h1" style="font-size:clamp(40px,4.8vw,72px)">10 TB in<br>every tag.</h2><p>Sewn inside the hem of every Quiet Lux garment is a Q tag. Scan it once and a private 10 TB vault opens in your name, for photos, files and memories. The more you collect, the more space you own.</p>
   <ol class="steps"><li><b>Scan</b><span>Point your phone camera at the Q tag.</span></li><li><b>Claim</b><span>Verify your number. The vault is now yours.</span></li><li><b>Connect</b><span>Join Q Circle, the private network for owners.</span></li></ol>
   <div class="qmeter"><div class="qm"><b id="tbc">0</b><span>TB</span></div><div class="qbar"><i id="qbar"></i></div><small>Storage unlocked by one Q tag</small></div></div>
- <div class="qstage"><div class="pulse"><i></i><i></i><i></i></div><div class="qchips" id="qchips">${[["cloud","10 TB","Private vault"],["shield","Encrypted","Yours alone"],["users","Q Circle","Owners network"],["gem","No. 027","Of 111"]].map(c=>`<div class="qc">${ic(c[0])}<span><b>${c[1]}</b>${c[2]}</span></div>`).join('')}</div>
-  <div class="tag3d" id="tag3d"><div class="tbody">${[...Array(10)].map((_,i)=>`<div class="tl" style="--z:${-i*1.2}px"></div>`).join('')}
-   <div class="tf front"><div class="thole"></div><span class="tlogo"><img src="${QB}img/brand/ql-logo.png" alt="">QUIET LUX</span><div class="qr">${qrSVG(31)}<i class="laser"></i></div><div class="tfoot"><b>Q · 10 TB</b><span>No. 027 / 111</span></div></div>
-   <div class="tf back"><div class="thole"></div><span class="tlogo">Care &amp; ownership</span><p>240 GSM cotton fleece<br>Cold wash, inside out<br>Do not tumble dry</p><p>This tag is your key. Scan to claim your private 10 TB vault and join Q Circle.</p><b class="tser">QL-01-027-PALM</b></div>
-  </div></div><div class="string"></div></div>
-</div></section>`}
-function initQL(){const ring=$('#ring');if(!ring)return;const items=$$('.ri',ring),hero=$('#qhero');let a=0,last=performance.now(),front=-1,tx=0,ty=0,mx=0,my=0,hov=false;
- const hitRi=e=>{if(e.target.closest('.qhtxt a,.qhtxt .btn'))return null;let hit=null,hz=-1e9;items.forEach(el=>{const r=el.querySelector('img').getBoundingClientRect();if(e.clientX>=r.left+r.width*.12&&e.clientX<=r.right-r.width*.12&&e.clientY>=r.top+r.height*.05&&e.clientY<=r.bottom-r.height*.05){const z=+el.style.zIndex;if(z>hz){hz=z;hit=el}}});return hit};
- hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;hov=!!hitRi(e)});
- hero.addEventListener('click',e=>{const el=hitRi(e);if(el){e.preventDefault();location.hash='#/p/'+el.dataset.id}});
- const loop=t=>{if(!document.body.contains(ring))return;const dt=Math.min(.05,(t-last)/1000);last=t;a+=dt*(hov?.05:.16);hero.style.cursor=hov?'pointer':'';
-  const R=Math.min(innerWidth*(innerWidth<900?.36:.17),320),n=items.length;let best=-1,bz=-1e9;
-  tx+=(mx-tx)*.04;ty+=(my-ty)*.04;ring.style.transform=`rotateX(${-6+ty*-6}deg) rotateY(${tx*10}deg)`;
-  items.forEach((el,i)=>{const th=a+i*2*Math.PI/n,x=Math.sin(th)*R*1.2,z=Math.cos(th)*R,y=Math.sin(t/1400+i*1.3)*8;const d=(z/R+1)/2;
-   el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;el.style.opacity=(.25+.75*d).toFixed(3);el.style.filter=`brightness(${(.35+.65*d).toFixed(3)})`;el.style.zIndex=Math.round(z+1000);if(z>bz){bz=z;best=i}});
-  if(best!==front){front=best;const p=byId(items[best].dataset.id);$('#nowN').textContent=p.n;$('#nowP').textContent=p.q+' · '+inr(p.p);$('#nowC').textContent='In focus · '+COLL[p.coll].sh;const nb=$('#hxnow');nb.classList.remove('in');void nb.offsetWidth;nb.classList.add('in')}
-  requestAnimationFrame(loop)};requestAnimationFrame(loop);
- $$('[data-scroll]').forEach(l=>l.onclick=e=>{e.preventDefault();$(l.dataset.scroll).scrollIntoView({behavior:'smooth'})});
- const tg=$('#tag3d'),chips=$$('#qchips .qc');let ry=-20,l2=performance.now();
- const tl=t=>{if(!document.body.contains(tg))return;const dt=Math.min(.05,(t-l2)/1000);l2=t;ry+=dt*28;const rx=-8+Math.sin(t/2200)*6;
-  tg.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(Math.sin(t/1600)*8).toFixed(1)}px)`;
-  const R=innerWidth<900?150:230;chips.forEach((c,i)=>{const th=t/5200+i*Math.PI/2,x=Math.sin(th)*R,z=Math.cos(th)*R,y=(i%2?-1:1)*(70+Math.sin(t/1800+i)*10);const d=(z/R+1)/2;c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;c.style.opacity=(.35+.65*d).toFixed(2);c.style.zIndex=z>0?3:0});
-  requestAnimationFrame(tl)};requestAnimationFrame(tl);
- const io2=new IntersectionObserver(([en])=>{if(!en.isIntersecting)return;io2.disconnect();let t0=null;const step=t=>{if(!$('#tbc'))return;t0??=t;const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);$('#tbc').textContent=(10*e).toFixed(e<1?1:0);$('#qbar').style.width=(e*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io2.observe($('.qmeter'))}
+ <div class="qphoto"><img src="${QB}img/g/tag.jpg" alt="The Q tag sewn inside a Quiet Lux hoodie" loading="lazy"><span class="qcap">Noir Spectrum Hoodie · the Q tag, inside the hem</span></div>
+ </div><div class="wrap qpts">${pts.map(([i,b,s])=>`<div>${ic(i)}<b>${b}</b><span>${s}</span></div>`).join('')}</div></section>`}
+function initQL(){$$('[data-scroll]').forEach(l=>l.onclick=e=>{e.preventDefault();$(l.dataset.scroll).scrollIntoView({behavior:'smooth'})});
+ const m=$('.qmeter');if(!m)return;const io2=new IntersectionObserver(([en])=>{if(!en.isIntersecting)return;io2.disconnect();let t0=null;const step=t=>{if(!$('#tbc'))return;t0??=t;const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);$('#tbc').textContent=(10*e).toFixed(e<1?1:0);$('#qbar').style.width=(e*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io2.observe(m)}
 
 /* ---------- houses index ---------- */
 function houses(){return `<section class="ph wrap"><nav class="crumb"><a href="#/">Home</a>/<span>Houses</span></nav><h1 class="h1">The houses</h1><p>Six independent labels under one roof. Shop each house on its own, or everything together.</p></section>
- <section style="padding-bottom:60px">${H.map((h,i)=>{const l=X.filter(p=>p.b===h.id);const m=MIX(l).slice(0,4);return `<a class="hrow" href="#/house/${h.id}"><div class="hri${h.real?' lt':''}"><img loading="lazy" src="${h.real?CUT('cobalt'):U(h.img,1400)}" alt=""></div>
+ <section style="padding-bottom:60px">${H.map((h,i)=>{const l=X.filter(p=>p.b===h.id);const m=MIX(l).slice(0,4);return `<a class="hrow" href="#/house/${h.id}"><div class="hri${h.real?' lt':''}"><img loading="lazy" src="${h.real?`${QB}img/g/hero.jpg`:U(h.img,1400)}" alt=""></div>
  <div class="hrt"><span class="lbl">0${i+1} · <b>${[...new Set(l.map(p=>C[p.c].n))].join(' · ')}</b></span>${WM(h.id)}<p>${h.about}</p><div class="mini">${m.map(p=>`<span class="${p.ql?'lt':''}" style="display:block;aspect-ratio:1;overflow:hidden;background:${p.ql?'var(--paper)':'var(--s2)'}"><img loading="lazy" src="${PIMG(p,400)}" alt="" style="width:100%;height:100%;object-fit:${p.ql?'contain':'cover'}"></span>`).join('')}</div><span class="lnk">Enter ${h.n} · ${l.length} pieces ${ic('arrow')}</span></div></a>`}).join('')}</section>`}
 
 /* ---------- PDP ---------- */
 let sel=null;
 function pdp(id){const p=byId(id);if(!p)return notFound();sel=p.sz?null:'One size';const h=HB[p.b];
  let gal;
- if(p.ql){const g=[];if(SPIN(p))g.push(`<div class="g w st"><div class="spin" id="pspin"><canvas></canvas></div><span class="gh">${ic('rotate')}360° studio render</span></div>`);else g.push(`<div class="g w lt"><img src="${QB}img/sp/c/${p.id}.jpg" alt="${esc(p.n)}"></div>`);
-  if(p.cut)g.push(`<div class="g lt"><img loading="lazy" src="${CUT(p.id)}" alt=""></div>`);
-  if(p.g)[10,19].forEach(i=>g.push(`<div class="g lt"><img loading="lazy" src="${F(p.id,i)}" alt=""></div>`));
-  else g.push(`<div class="g lt"><img loading="lazy" src="${PH(p.id)}" alt=""></div>`);
+ if(p.ql){const g=[`<div class="g w gy"><img src="${GP(p.id)}" alt="${esc(p.n)}"></div>`];
+  if(p.g&&p.id!=='tee')[10,28].forEach(i=>g.push(`<div class="g gy"><img loading="lazy" src="${GA(p.id+'-'+i)}" alt=""></div>`));
+  else if(p.cut&&!p.g)g.push(`<div class="g w gy"><img loading="lazy" src="${GA(p.id)}" alt=""></div>`);
   gal=g.join('')}
  else gal=`<div class="g w"><img src="${U(p.img,1500)}" alt="${esc(p.n)}"></div><div class="g z" style="--zo:50% 40%"><img loading="lazy" src="${U(p.img,1300)}" alt=""></div><div class="g z" style="--zo:35% 70%"><img loading="lazy" src="${U(p.img,1300)}" alt=""></div>`;
  const more=X.filter(x=>x.b===p.b&&x.id!==p.id).slice(0,8),also=MIX(X.filter(x=>x.c===p.c&&x.b!==p.b)).slice(0,8),look=MIX(X.filter(x=>x.b!==p.b&&x.c!==p.c)).slice(0,8);
@@ -347,7 +328,7 @@ function pdp(id){const p=byId(id);if(!p)return notFound();sel=p.sz?null:'One siz
  <section class="sec tight line"><div class="wrap"><div class="sh"><div><span class="lbl">More from</span><h2 class="h2">${h.n}</h2></div>${railNav('r1')}</div>${rail('r1',more)}</div></section>
  ${also.length?`<section class="sec tight line"><div class="wrap"><div class="sh"><div><span class="lbl">Same category, other houses</span><h2 class="h2">${C[p.c].n} elsewhere</h2></div>${railNav('r2')}</div>${rail('r2',also)}</div></section>`:''}
  <section class="sec tight line"><div class="wrap"><div class="sh"><div><span class="lbl">Complete the look</span><h2 class="h2">Pair it with</h2></div>${railNav('r3')}</div>${rail('r3',look)}</div></section>`}
-function initPdp(id){const p=byId(id);if(p.ql&&SPIN(p)){spinner($('#pspin'),id,{speed:2.6})}
+function initPdp(id){
  $$('#szs button').forEach(b=>b.onclick=()=>{$$('#szs button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.sz});
  $('#add').onclick=()=>{if(!sel){toast('Please select a size');$('#szs').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});return}addToBag(id,sel)};
  $$('.gal .g.z').forEach(g=>g.onmousemove=e=>{const r=g.getBoundingClientRect();g.style.setProperty('--zo',`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`)})}
@@ -423,8 +404,7 @@ function route(){const h=location.hash.slice(1)||'/';const[path,qs]=h.split('?')
  document.title=({'':'QUIET LUX+ · Six houses, one address',shop:'Shop · QUIET LUX+',houses:'The houses · QUIET LUX+',checkout:'Check out · QUIET LUX+'})[k]||(k==='p'&&byId(sg[1])?byId(sg[1]).n+' · QUIET LUX+':k==='house'&&HB[sg[1]]?HB[sg[1]].n+' · QUIET LUX+':'QUIET LUX+')}
 function initHome(){let i=0;const sl=$$('#hero .sl'),bars=$$('#hero .hbars button');const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j===i));bars.forEach((b,j)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',j===i)})};
  const start=()=>{clearInterval(heroT);heroT=setInterval(()=>go(i+1),7000)};bars.forEach(b=>b.onclick=()=>{go(+b.dataset.s);start()});$$('[data-sd]').forEach(b=>b.onclick=()=>{go(i+ +b.dataset.sd);start()});start();
- const sp=spinner($('#wspin'),'palm',{speed:2.4});
- $$('[data-win]').forEach(b=>b.onclick=()=>{$$('[data-win]').forEach(x=>x.classList.toggle('on',x===b));sp.set(b.dataset.win);$('#wnm').textContent=byId(b.dataset.win).n;$('#wbuy').href='#/p/'+b.dataset.win});
+ $$('[data-win]').forEach(b=>b.onclick=()=>{$$('[data-win]').forEach(x=>x.classList.toggle('on',x===b));$('#wimg').src=GP(b.dataset.win);$('#wnm').textContent=byId(b.dataset.win).n;$('#wbuy').href='#/p/'+b.dataset.win});
  $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));const r=$('#r-tr');r.innerHTML=MIX(X.filter(p=>p.c===b.dataset.tab)).map(card).join('');r.scrollLeft=0});
  $('#nl').onsubmit=e=>{e.preventDefault();e.target.reset();toast(`${ic('check')} You're on the list.`)}}
 function initListing(){renderList();$('#fls').addEventListener('change',e=>{const i=e.target;if(!i.dataset.f)return;const a=LQ[i.dataset.f];i.checked?a.push(i.value):a.splice(a.indexOf(i.value),1);renderList()});
