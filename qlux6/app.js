@@ -285,11 +285,18 @@ function renderHouse(){const l=X.filter(p=>p.b===HS.id&&(!HS.c||p.c===HS.c)&&(!H
 
 
 /* ---------- Quiet Lux house: 3D ring + Q tag ---------- */
-function qlHero(){return `<section class="qhx"><img class="qhimg" src="${QB}img/g/hero.jpg" alt="Quiet Lux Velvet Palm and Neon Bay hoodies">
- <div class="qhtxt wrap"><nav class="crumb"><a href="#/">Home</a>/<a href="#/houses">Houses</a>/<span>Quiet Lux</span></nav>
- <span class="lbl">Quiet Lux · The founding house</span><h1 class="qh1">Wear<br>the cloud.</h1><p>Limited hoodies and heavyweight tees. Every piece carries a Q tag that opens a private 10 TB vault in your name.</p>
- <div class="hb"><a class="btn" href="#/house/ql" data-scroll="#hg">Shop the house ${ic('arrow')}</a><a class="btn gh" href="#/house/ql" data-scroll="#theq">The Q tag</a></div></div>
- <div class="qhcap wrap"><span>Velvet Palm Hoodie · Neon Bay Hoodie</span><span>GTA 6 Exclusive Edition</span></div></section>`}
+const QLT=['10% off on your first order, Use code QL10','7 days returns & exchanges','Delivered seamlessly Worldwide'];
+function qlHero(){return `<section class="qlx" id="qlx">
+ <div class="qlx-tick" aria-hidden="true"><div>${[0,1,2,3,4,5].map(()=>QLT.map(t=>`<span>${t}</span>`).join('')).join('')}</div></div>
+ <div class="qlx-hero">
+  <img class="qlx-img" src="${QB}img/g/cover/cover-2x.jpg" srcset="${QB}img/g/cover/cover-1x.jpg 1686w, ${QB}img/g/cover/cover-2x.jpg 3372w" sizes="(max-width:900px) 220vw, 100vw" alt="Quiet Lux hoodies and tees laid flat on concrete">
+  <header class="qlx-hd">
+   <a class="qlx-logo" href="#/" aria-label="QUIET LUX+ home"><img src="${QB}img/brand/ql-logo.png" alt=""><span>QUIET LUX</span><i>+</i></a>
+   <nav class="qlx-nav"><a href="#/house/ql" data-scroll="#hg">Shop</a><a href="#/shop?b=ql&s=new">New In</a><a href="#/house/ql" data-scroll="#hc">Collections</a><a href="#/house/ql" data-scroll="#theq">About</a></nav>
+   <div class="qlx-ic"><button data-open="search" aria-label="Search">${ic('search')}</button><a class="qlx-acct" href="${user?'#/account':'#/checkin'}" aria-label="Account">${ic('user')}</a><button data-open="bag" aria-label="Bag">${ic('bag')}<b class="qlx-bn" hidden>0</b></button><button class="qlx-mb" data-open="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
+  </header>
+  <div class="qlx-cap"><span class="qlx-lbl">The founding house</span><h1 class="qlx-h1">Wear the cloud.</h1><a class="qlx-btn" href="#/house/ql" data-scroll="#hg"><span>Shop All</span><svg viewBox="0 0 40 14" aria-hidden="true"><path d="M1 7h36M31 1.5 37.5 7 31 12.5"/></svg></a></div>
+ </div></section>`}
 function qlTag(){return `<section class="qsec" id="theq"><div class="wrap qgrid">
  <div class="qtx"><span class="lbl">The Q tag</span><h2 class="h1" style="font-size:clamp(40px,4.8vw,72px)">10 TB in<br>every tag.</h2><p>Sewn inside the hem of every Quiet Lux garment is a Q tag. Scan it once and a private 10 TB vault opens in your name, for photos, files and memories. The more you collect, the more space you own.</p>
   <ol class="steps"><li><b>Scan</b><span>Point your phone camera at the Q tag.</span></li><li><b>Claim</b><span>Verify your number. The vault is now yours.</span></li><li><b>Connect</b><span>Join Q Circle, the private network for owners.</span></li></ol>
@@ -300,7 +307,7 @@ function qlTag(){return `<section class="qsec" id="theq"><div class="wrap qgrid"
    <div class="tf back"><div class="thole"></div><span class="tlogo">Care &amp; ownership</span><p>240 GSM cotton fleece<br>Cold wash, inside out<br>Do not tumble dry</p><p>This tag is your key. Scan to claim your private 10 TB vault and join Q Circle.</p><b class="tser">QL-01-027-PALM</b></div>
   </div></div><div class="string"></div></div>
 </div></section>`}
-function initQL(){$$('[data-scroll]').forEach(l=>l.onclick=e=>{e.preventDefault();$(l.dataset.scroll).scrollIntoView({behavior:'smooth'})});
+function initQL(){renderBag();$$('[data-scroll]').forEach(l=>l.onclick=e=>{e.preventDefault();$(l.dataset.scroll).scrollIntoView({behavior:'smooth'})});
  const tg=$('#tag3d'),chips=$$('#qchips .qc');let ry=-20,l2=performance.now();
  const tl=t=>{if(!tg||!document.body.contains(tg))return;const dt=Math.min(.05,(t-l2)/1000);l2=t;ry+=dt*28;const rx=-8+Math.sin(t/2200)*6;
   tg.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(Math.sin(t/1600)*8).toFixed(1)}px)`;
@@ -344,13 +351,14 @@ function initPdp(id){
 function addToBag(id,s){const l=bag.find(x=>x.id===id&&x.s===s);l?l.q=Math.min(5,l.q+1):bag.push({id,s,q:1});save();renderBag();const p=byId(id);toast(`${ic('check')} ${esc(p.n)} added. <a href="#" data-open="bag">View bag</a>`)}
 const sub=()=>bag.reduce((a,l)=>a+l.q*byId(l.id).p,0);
 function groups(lines){const g={};lines.forEach(l=>(g[byId(l.id).b]=g[byId(l.id).b]||[]).push(l));return g}
-function renderBag(){const n=bag.reduce((a,l)=>a+l.q,0);$('#bn').textContent=n;$('#bn').hidden=!n;$('#wn').textContent=wish.size;$('#wn').hidden=!wish.size;
+function renderBag(){const n=bag.reduce((a,l)=>a+l.q,0);$('#bn').textContent=n;$('#bn').hidden=!n;$$('.qlx-bn').forEach(b=>{b.textContent=n;b.hidden=!n});$('#wn').textContent=wish.size;$('#wn').hidden=!wish.size;
  $('#bagt').textContent=n?`Bag (${n})`:'Bag';
  if(!bag.length){$('#bagb').innerHTML=`<div class="empty">${ic('bag')}<b style="color:#fff">Your bag is empty</b><span>Six houses are waiting.</span><a class="btn gh" href="#/shop" data-close>Start shopping</a></div>`;$('#bagf').hidden=true;return}
  const g=groups(bag);$('#bagb').innerHTML=Object.entries(g).map(([b,ls])=>`<div class="bg-h">${WM(b)}<small>Ships from ${HB[b].n}</small></div>${ls.map(l=>{const p=byId(l.id);return `<div class="ln"><a class="li${LT(p)}" href="#/p/${p.id}" data-close><img src="${PIMG(p,300)}" alt=""></a><div class="lt2"><a href="#/p/${p.id}" data-close>${esc(p.n)}</a><small>${l.s}</small><small>${inr(p.p)}</small><div class="lb"><div class="qty"><button data-q="${l.id}|${l.s}|-1" aria-label="Less">−</button><span>${l.q}</span><button data-q="${l.id}|${l.s}|1" aria-label="More">+</button></div><button class="rm" data-rm="${l.id}|${l.s}">Remove</button></div></div></div>`}).join('')}`).join('');
  const hs=Object.keys(g).length;$('#bagf').hidden=false;$('#bagf').innerHTML=`<div class="row"><span>Subtotal</span><b>${inr(sub())}</b></div><small>${hs>1?`Your bag spans ${hs} houses. You pay once; each house ships separately.`:'Shipping is free. Taxes included.'}</small><a class="btn blk" href="#/checkout" data-close>Check out ${ic('arrow')}</a>`}
 
 /* ---------- checkout ---------- */
+let promo='';const disc=()=>promo==='QL10'?Math.round(sub()*.1):0;
 function checkout(){if(!bag.length)return `<section class="wrap none" style="padding:140px 0"><b>Your bag is empty</b><a class="btn" href="#/shop">Shop all houses ${ic('arrow')}</a></section>`;
  const g=groups(bag),u=user||{};
  return `<section class="ph wrap"><nav class="crumb"><a href="#/">Home</a>/<span>Check out</span></nav><h1 class="h1">Check out</h1><p>One payment for every house in your bag.</p></section>
@@ -359,13 +367,17 @@ function checkout(){if(!bag.length)return `<section class="wrap none" style="pad
  <div class="blk"><h3>Contact</h3><div class="fr"><label class="fld"><span>Full name</span><input name="name" required value="${esc(u.name||'')}"></label><label class="fld"><span>Mobile</span><input name="phone" required inputmode="tel" value="${esc(u.phone||'')}"></label></div><label class="fld"><span>Email</span><input name="email" type="email" required value="${esc(u.email||'')}"></label></div>
  <div class="blk"><h3>Delivery address</h3><label class="fld"><span>Address</span><input name="addr" required></label><div class="fr"><label class="fld"><span>City</span><input name="city" required></label><label class="fld"><span>PIN code</span><input name="pin" required inputmode="numeric" maxlength="6"></label></div></div>
  <div class="blk pay"><h3>Payment</h3><label><input type="radio" name="pay" value="UPI" checked>UPI<small>GPay, PhonePe, Paytm</small></label><label><input type="radio" name="pay" value="Card">Credit or debit card</label><label><input type="radio" name="pay" value="Net banking">Net banking</label><label><input type="radio" name="pay" value="Cash on delivery">Cash on delivery</label><p class="note">${ic('shield')}This is a demo storefront. No payment is taken when you place an order.</p></div>
- <button class="btn blk" style="height:58px">Place order · ${inr(sub())} ${ic('arrow')}</button></form>
+ <button class="btn blk" style="height:58px">Place order · <span id="ckbt">${inr(sub()-disc())}</span> ${ic('arrow')}</button></form>
  <aside class="sum"><div class="blk"><h3>Your order <a href="#" data-open="bag">Edit</a></h3>${Object.entries(g).map(([b,ls])=>`<div class="bg-h" style="padding-top:8px">${WM(b)}<small>Parcel from ${HB[b].n}</small></div>${ls.map(l=>{const p=byId(l.id);return `<div class="ln" style="grid-template-columns:60px 1fr"><div class="li${LT(p)}"><img src="${PIMG(p,200)}" alt=""></div><div class="lt2"><span style="font-size:13.5px">${esc(p.n)}</span><small>${l.s} · Qty ${l.q}</small><small style="color:#fff">${inr(p.p*l.q)}</small></div></div>`}).join('')}`).join('')}
- <div style="margin-top:14px"><div class="row"><span>Subtotal</span><span>${inr(sub())}</span></div><div class="row"><span>Shipping · ${Object.keys(g).length} parcel${Object.keys(g).length>1?'s':''}</span><span>Free</span></div><div class="row t"><span>Total</span><span>${inr(sub())}</span></div></div></div></aside></section>`}
-function initCheckout(){const f=$('#ckf');if(!f)return;f.onsubmit=e=>{e.preventDefault();let ok=true;$$('input[required]',f).forEach(i=>{const bad=!i.value.trim()||(i.name==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))||(i.name==='pin'&&!/^\d{6}$/.test(i.value));i.closest('.fld').classList.toggle('err',bad);if(bad)ok=false});
+ <form class="promo" id="pmf"><input id="pmi" placeholder="Promo code" autocomplete="off" value="${promo}" aria-label="Promo code"><button>Apply</button></form><small class="pmm" id="pmm">${promo?'QL10 applied · 10% off your first order':''}</small>
+ <div style="margin-top:14px"><div class="row"><span>Subtotal</span><span>${inr(sub())}</span></div><div class="row" id="ckdr"${disc()?'':' hidden'}><span>Discount · QL10</span><span id="ckd">−${inr(disc())}</span></div><div class="row"><span>Shipping · ${Object.keys(g).length} parcel${Object.keys(g).length>1?'s':''}</span><span>Free</span></div><div class="row t"><span>Total</span><span id="ckt">${inr(sub()-disc())}</span></div></div></div></aside></section>`}
+function initCheckout(){const f=$('#ckf');if(!f)return;
+ $('#pmf').onsubmit=e=>{e.preventDefault();const c=$('#pmi').value.trim().toUpperCase();
+  if(!c){promo='';}else if(c!=='QL10'){toast('That code is not valid');return}else if(store.get('qx-orders',[]).length){toast('QL10 is for your first order only');return}else promo='QL10';
+  $('#pmm').textContent=promo?'QL10 applied · 10% off your first order':'';$('#ckdr').hidden=!disc();$('#ckd').textContent='−'+inr(disc());$('#ckt').textContent=inr(sub()-disc());$('#ckbt').textContent=inr(sub()-disc());if(promo)toast(`${ic('check')} QL10 applied`)};f.onsubmit=e=>{e.preventDefault();let ok=true;$$('input[required]',f).forEach(i=>{const bad=!i.value.trim()||(i.name==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))||(i.name==='pin'&&!/^\d{6}$/.test(i.value));i.closest('.fld').classList.toggle('err',bad);if(bad)ok=false});
  if(!ok){toast('Please complete the highlighted fields');return}
  const d=Object.fromEntries(new FormData(f));const no='QX'+Date.now().toString(36).toUpperCase().slice(-7);
- const o={no,at:Date.now(),pay:d.pay,name:d.name,city:d.city,lines:bag.map(l=>({...l})),total:sub()};const os=store.get('qx-orders',[]);os.unshift(o);store.set('qx-orders',os);
+ const o={no,at:Date.now(),pay:d.pay,name:d.name,city:d.city,lines:bag.map(l=>({...l})),total:sub()-disc(),promo:promo||undefined};promo='';const os=store.get('qx-orders',[]);os.unshift(o);store.set('qx-orders',os);
  bag=[];save();renderBag();location.hash='#/done/'+no}}
 function done(no){const o=store.get('qx-orders',[]).find(x=>x.no===no);if(!o)return notFound();const g=groups(o.lines.filter(l=>byId(l.id)));
  return `<section class="wrap ok">${ic('check')}<span class="lbl">Order ${o.no}</span><h1 class="h1" style="font-size:clamp(40px,5vw,72px)">Checked out.</h1><p>Thank you, ${esc(o.name.split(' ')[0])}. Your order is split into ${Object.keys(g).length} parcel${Object.keys(g).length>1?'s':''}, one from each house, all headed to ${esc(o.city)}.</p>
@@ -406,6 +418,7 @@ function route(){const h=location.hash.slice(1)||'/';const[path,qs]=h.split('?')
  else if(k==='wishlist')html=wishView();
  else if(k==='circle')html=circle();
  else html=notFound();
+ document.body.classList.toggle('brand',k==='house'&&sg[1]==='ql');document.body.classList.remove('past');
  app.innerHTML=html;scrollTo(0,0);init&&init();reveal();
  $$('.nv').forEach(n=>n.classList.toggle('on',(n.dataset.k==='houses'&&(k==='house'||k==='houses'))||(n.dataset.k===k)));
  document.title=({'':'QUIET LUX+ · Six houses, one address',shop:'Shop · QUIET LUX+',houses:'The houses · QUIET LUX+',checkout:'Check out · QUIET LUX+'})[k]||(k==='p'&&byId(sg[1])?byId(sg[1]).n+' · QUIET LUX+':k==='house'&&HB[sg[1]]?HB[sg[1]].n+' · QUIET LUX+':'QUIET LUX+')}
@@ -450,7 +463,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('#sin').addEventListener('input',e=>srch(e.target.value));
 $('#sin').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){location.hash='#/shop?k='+encodeURIComponent(e.target.value.trim())}});
 $$('.nv').forEach(n=>{n.addEventListener('click',e=>{if(e.target.closest('.mega a'))n.classList.remove('open')})});
-const hdr=$('#hdr');let lastY=0;addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('hide',y>lastY&&y>240&&!document.body.classList.contains('lock'));lastY=y},{passive:true});
+const hdr=$('#hdr');let lastY=0;addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('hide',y>lastY&&y>240&&!document.body.classList.contains('lock'));lastY=y;
+ if(document.body.classList.contains('brand')){const q=$('#qlx');if(q)document.body.classList.toggle('past',y>q.offsetHeight-70)}},{passive:true});
 addEventListener('hashchange',route);
 buildChrome();route();
 }

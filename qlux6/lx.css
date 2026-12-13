@@ -675,3 +675,49 @@ img.brk{opacity:0}
 .vault .qr,.qv .qr{--qbg:#0e0e0e}
 .wl.on{mix-blend-mode:normal}
 @media (max-width:900px){.wmk img{height:28px}}
+
+/* ===== Quiet Lux house cover (approved flat-lay image, rebuilt with live UI) ===== */
+body.brand>.tick{display:none}
+body.brand .hdr{position:fixed;top:0;left:0;right:0;transform:translateY(-105%)}
+body.brand.past .hdr{transform:none}
+body.brand.past .hdr.hide{transform:translateY(-105%)}
+.qlx{position:relative;background:#3c3c3c;container-type:inline-size}
+.qlx-tick{height:calc(100cqw*26/1686);min-height:24px;background:#eeeeef;color:#232224;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-family:'Inter','Archivo',sans-serif;font-size:max(11px,calc(100cqw*13.5/1686));letter-spacing:.002em}
+.qlx-tick>div{display:flex;padding-left:calc(100cqw*40/1686);animation:tick 70s linear infinite}
+.qlx-tick span{display:inline-flex;align-items:center}
+.qlx-tick span::after{content:"•";margin:0 calc(100cqw*35/1686);font-size:.85em}
+.qlx-hero{position:relative;container-type:inline-size;overflow:hidden}
+.qlx-img{display:block;width:100%;height:auto}
+.qlx-hd{--u:calc(100cqw/1686);position:absolute;top:0;left:0;right:0;height:calc(var(--u)*67);display:flex;align-items:center;padding:0 calc(var(--u)*40) 0 calc(var(--u)*40);color:#f6f6f4;z-index:3}
+.qlx-logo{display:flex;align-items:center;gap:calc(var(--u)*14)}
+.qlx-logo img{height:calc(var(--u)*41);width:auto;margin-left:calc(var(--u)*2)}
+.qlx-logo span{font-family:'Pixelify Sans',var(--pxh);font-weight:500;font-size:calc(var(--u)*33.2);letter-spacing:0;line-height:1}
+.qlx-logo i{font-style:normal;font-family:'Pixelify Sans',var(--pxh);font-weight:600;color:#d54f9d;font-size:calc(var(--u)*24);margin-left:calc(var(--u)*6);line-height:1}
+.qlx-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(var(--u)*60);font-family:'Inter','Archivo',sans-serif;font-weight:400;font-size:calc(var(--u)*15.4);letter-spacing:.075em;color:#f0f0ee}
+.qlx-nav a{transition:opacity .2s}.qlx-nav a:hover{opacity:.7}
+.qlx-ic{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*42)}
+.qlx-ic>*{position:relative;display:grid;place-items:center;color:#f6f6f4}
+.qlx-ic .ico{width:calc(var(--u)*24);height:calc(var(--u)*24);stroke-width:1.7}
+.qlx-bn{position:absolute;top:-7px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#fff;color:#000;font-size:9.5px;font-weight:700;display:grid;place-items:center}
+.qlx-mb{display:none!important}
+.qlx-cap{--u:calc(100cqw/1686);position:absolute;inset:0;pointer-events:none;color:#fff;z-index:2}
+.qlx-cap>*{position:absolute;left:50%;pointer-events:auto;white-space:nowrap}
+.qlx-lbl{top:calc(var(--u)*763);transform:translate(-50%,-50%);font-family:'Silkscreen',var(--px);font-size:calc(var(--u)*16);letter-spacing:.13em;text-transform:uppercase;line-height:1;color:#ededeb;padding-left:.13em}
+.qlx-h1{top:calc(var(--u)*804.5);transform:translate(-50%,-50%) scaleX(1.2);font-family:'Pixelify Sans',var(--pxh);font-weight:500;font-size:calc(var(--u)*66);letter-spacing:.03em;line-height:1;text-transform:uppercase;color:#fff}
+.qlx-btn{top:calc(var(--u)*845);transform:translateX(-50%);height:calc(var(--u)*42);width:calc(var(--u)*162);border:max(1px,calc(var(--u)*1.6)) solid rgba(245,245,243,.92);border-radius:999px;background:rgba(255,255,255,.08);display:flex;align-items:center;padding:0 calc(var(--u)*26) 0 calc(var(--u)*28);font-family:'Inter','Archivo',sans-serif;font-size:calc(var(--u)*16);color:#fff;transition:background .25s}
+.qlx-btn:hover{background:rgba(255,255,255,.18)}
+.qlx-btn svg{margin-left:auto;width:calc(var(--u)*26);height:calc(var(--u)*11);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){
+ .qlx-tick{height:26px;font-size:11px}
+ .qlx-img{aspect-ratio:.86;object-fit:cover;object-position:50% 50%}
+ .qlx-hd{height:58px;padding:0 12px 0 14px}
+ .qlx-logo{gap:7px}.qlx-logo img{height:26px}.qlx-logo span{font-size:19px}.qlx-logo i{font-size:14px;margin-left:3px}
+ .qlx-nav,.qlx-acct{display:none!important}
+ .qlx-ic{gap:2px}.qlx-ic>*{width:38px;height:38px}.qlx-ic .ico{width:21px;height:21px}
+ .qlx-mb{display:grid!important}
+ .qlx-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.42));pointer-events:none;z-index:1}
+ .qlx-lbl{top:auto;bottom:104px;transform:translateX(-50%);font-size:10px;letter-spacing:.24em}
+ .qlx-h1{top:auto;bottom:62px;transform:translateX(-50%) scaleX(1.1);font-size:min(8.2vw,40px);letter-spacing:.03em}
+ .qlx-btn{top:auto;bottom:16px;height:36px;width:132px;padding:0 16px 0 20px;font-size:13px;border-width:1.2px}
+ .qlx-btn svg{width:22px;height:10px}
+}
