@@ -1100,3 +1100,9 @@ body.home main,body.home .sec{background:transparent}
 .nophoto{background:linear-gradient(135deg,var(--t),#fff)!important}
 .inf .ds,.perks div,.acc .ab,.ph p,.hrt p,.wtx p{color:#4a4258}
 .steps3 b{color:var(--fg)}
+.pc .wl{mix-blend-mode:normal}
+.ht::after{background:linear-gradient(180deg,rgba(0,0,0,0) 28%,color-mix(in srgb,var(--c) 70%,#12081f) 82%,color-mix(in srgb,var(--c) 55%,#12081f) 100%)}
+.htx .wm,.htx small{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.htx small{color:rgba(255,255,255,.92)}
+.hr2{gap:26px}.nv>a,.nv>span{white-space:nowrap}
+@media (max-width:1280px){.hr2{gap:16px;font-size:9.5px}.hr2 .nv[class*="v-"]>a{gap:6px}}
