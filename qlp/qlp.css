@@ -1363,3 +1363,10 @@ body.t-astro .hdr,body.t-labs .hdr,body.t-pets .hdr,body.t-express .hdr,body.t-f
 @media (max-width:900px){.wb{height:auto;min-height:190px}.ptban{height:auto}.ptban img{height:auto}.rlsv .rs:first-child{grid-column:auto}.rlsv .rs:first-child .rsi{aspect-ratio:16/10}}
 .pc.v-ql .pci .tg{background:#111;color:#fff;border-radius:0}
 .pc.v-ql .pcb{color:#7a2e3b}
+@media (max-width:900px){
+ .wmk{font-size:16px;gap:6px}.wmk img{height:21px}
+ .lbban::after{background:linear-gradient(0deg,rgba(7,40,56,.95) 0%,rgba(7,40,56,.75) 50%,rgba(7,40,56,.15) 100%)}
+ .rlh::after{background:linear-gradient(0deg,rgba(11,21,51,.95) 10%,rgba(11,21,51,.6) 60%,rgba(11,21,51,.3))}
+ .lhc .lbtn{width:100%;justify-content:center}
+ .as-ht h1{font-size:40px}.prht h1{font-size:52px}
+}
