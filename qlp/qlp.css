@@ -1349,3 +1349,15 @@ body.t-astro .hdr,body.t-labs .hdr,body.t-pets .hdr,body.t-express .hdr,body.t-f
  .grid,.lv .grid{gap:28px 14px}
  .rail{grid-auto-columns:calc((100% - 14px)/1.6);gap:14px}
 }
+
+.hc{border-radius:6px!important}
+.ch-labs h2,.ch-express h2{font-weight:800;letter-spacing:-.03em}
+.as-ht h1{font-size:clamp(40px,4.2vw,66px)}
+.wb{height:280px;min-height:0}
+.ptban{height:480px;min-height:0}.ptban img{height:100%;object-position:center 30%}
+.rlsv .rs:first-child{grid-column:span 2}.rlsv .rs:first-child .rsi{aspect-ratio:16/7.4}
+.lb-pop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.lb-pop span{font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5d7785;margin-right:4px}
+.lb-pop button{font:600 12px/1 'Plus Jakarta Sans',sans-serif;border:1px solid #cfe1ea;border-radius:999px;padding:8px 11px;color:#0b5d7a;background:#fff}
+.lb-pop button:hover{background:#e2eff5}
+@media (max-width:900px){.wb{height:auto;min-height:190px}.ptban{height:auto}.ptban img{height:auto}.rlsv .rs:first-child{grid-column:auto}.rlsv .rs:first-child .rsi{aspect-ratio:16/10}}

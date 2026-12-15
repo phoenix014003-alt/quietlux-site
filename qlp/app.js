@@ -99,7 +99,7 @@ const R=(b,c,t,unit,rows)=>rows.forEach(([n,pr,img,d,x])=>{const v=Array.isArray
 
 R('astro','rudraksha','p','',[
  ['5 Mukhi Rudraksha Mala',1499,'1772455659345-4e8745e9397c','108 + 1 natural 5 mukhi beads, hand-knotted on cotton thread. Energised before dispatch, with a lab certificate.',{new:1,tg:'Certified'}],
- ['Rudraksha Bracelet',899,'1639706188490-876064810182','Natural 5 mukhi beads on a stretch cord. Worn daily for calm and focus.'],
+ ['Seven Chakra Bracelet',899,'1639706188490-876064810182','Seven natural stones on a stretch cord, one for each chakra. Worn daily for balance.'],
  ['Rudraksha Japa Mala',1899,'1622993361118-b6365d859ab6','108 dark rudraksha beads with a guru bead and silk tassel. For jaap and meditation.'],
  ['Wooden Prayer Beads',599,'1601824096525-954268b9eb72','Smooth wooden mala of 108 beads with a tassel. Light enough for everyday japa.']]);
 R('astro','gems','p','',[
@@ -277,7 +277,7 @@ const STEPS={labs:[['Book','Choose a test or package and a collection slot.'],['
 let PRE={};
 
 /* ---------- landing ---------- */
-const MOS=[['ql',`${QB}img/g/cover/cover-1x.jpg`,1],['astro','1608575474456-55113364dd66'],['labs','1599556147783-7edf67c327e0'],['pets','1596854372745-0906a0593bca'],['express','1659353741484-314fb43eabb5'],['fresh','1603252109303-2751441dd157']];
+const MOS=[['ql',`${QB}img/g/cover/cover-1x.jpg`,1],['astro','1608575474456-55113364dd66'],['labs','1599556147783-7edf67c327e0'],['pets','1596854372745-0906a0593bca'],['express','1659353739926-4c7df1a645a6'],['fresh','1603252109303-2751441dd157']];
 const HIMG={ql:`${QB}img/g/p/palm.jpg`,astro:U('1678244660394-fa02a19ac24a',900),pets:U('1594592237655-9f7e51330b93',900),labs:U('1631217873436-b0fa88e71f0a',900),express:U('1617347454431-f49d7ff5c3b1',900),fresh:U('1625036799935-37c278bf451a',900)};
 function houseCard(h){const shop=h.mode==='shop';return `<a class="hc v-${h.id} rv" href="#/service/${h.id}"><div class="hci${h.real?' gy':''}"><img loading="lazy" src="${HIMG[h.id]}" alt="${h.n}"></div><div class="hct"><span class="hck">${h.v}</span>${WM(h.id)}<p>${h.tag}</p><span class="hcl">${shop?'Shop now':'Book now'} ${ic('arrow')}</span></div></a>`}
 function home(){
@@ -323,7 +323,7 @@ function home(){
   ${quoteBox()}</div></section>
 
  <section class="ch ch-fresh v-fresh"><div class="wrap chg">
-  <div class="chi"><img loading="lazy" src="${U('1542663210-8581a465ddd1',1200)}" alt="Garment being pressed by hand"></div>
+  <div class="chi"><img loading="lazy" src="${U('1587375027707-6aeb5230fe3b',1200)}" alt="Garments on a rail"></div>
   <div class="cht">${WM('fresh')}<h2>A house of <em>garment care</em>.</h2><p>Picked up from your door, cleaned to the care label and returned in 48 hours.</p>
    <div class="pr-mini">${fr.map(p=>`<a href="#/p/${p.id}"><span>${esc(p.n)}</span><i></i><b>${p.v?'from '+inr(p.p):inr(p.p)}</b></a>`).join('')}</div>
    <a class="pr-btn" href="#/service/fresh">Book a pickup</a></div></div></section>
@@ -354,7 +354,7 @@ function labBook(k){return `<div class="lb-book" data-k="${k}"><h3>Book a test o
  <label class="fld"><span>Test or package</span><select class="lbt">${LABS().map(p=>`<option value="${p.id}">${esc(p.n)} · ${inr(p.p)}</option>`).join('')}</select></label>
  <label class="fld"><span>Your PIN code</span><input class="lbp" inputmode="numeric" maxlength="6" placeholder="e.g. 110017"></label>
  <div class="lb-meta"></div>
- <button class="lb-btn lbgo">Book home collection</button><small>Free home collection. Pay online or after the sample is collected.</small></div>`}
+ <div class="lb-pop"><span>Popular</span>${['labs-thyroid-profile','labs-vitamin-d-b12','labs-complete-blood-count','labs-diabetes-care-panel'].map(id=>`<button type="button" data-lbp="${id}">${esc(byId(id).n)}</button>`).join('')}</div><button class="lb-btn lbgo">Book home collection</button><small>Free home collection. Pay online or after the sample is collected.</small></div>`}
 function pkCard(p){return `<div class="pk v-labs"><div class="pkt"><span class="pkb">${p.tg||p.inc.length+' tests'}</span><h4><a href="#/p/${p.id}">${esc(p.n)}</a></h4><p>${esc(p.d)}</p><ul>${p.inc.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="pkf"><div><b>${inr(p.p)}</b><small>Report ${p.rep.toLowerCase()} · Fasting ${p.fast.toLowerCase()}</small></div>${BK(p.id)}</div></div>`}
 function labsPage(){const pk=X.filter(p=>p.c==='packages'),ts=X.filter(p=>p.c==='tests');
  return `<div class="pg v-labs">
@@ -370,7 +370,7 @@ function labsPage(){const pk=X.filter(p=>p.c==='packages'),ts=X.filter(p=>p.c===
 function pinCheck(){return `<div class="pinc"><div><h3>Do we collect at your door?</h3><p>We collect across Delhi, Noida, Ghaziabad, Gurugram and Faridabad, 6 am to 11 am, seven days a week.</p></div><form id="pcf"><input inputmode="numeric" maxlength="6" placeholder="Enter your PIN code" aria-label="PIN code"><button>Check</button></form><small id="pcm"></small></div>`}
 
 /* ---------- Wag & Whisker (pets, shop) ---------- */
-function whoBan(sp){const d=sp==='dog';return `<a class="wb ${sp}" href="#/service/pets" data-sp="${sp}"><div><h3>${d?'Doggos, puppies<br>&amp; senior pups':'Cats, kittens<br>&amp; senior cats'}</h3><span>Shop for ${d?'dogs':'cats'} ${ic('arrow')}</span></div><img loading="lazy" src="${U(d?'1693615775129-f2004d6e3e0b':'1536589961747-e239b2abbec2',700)}" alt=""></a>`}
+function whoBan(sp){const d=sp==='dog';return `<a class="wb ${sp}" href="#/service/pets" data-sp="${sp}"><div><h3>${d?'Dogs, puppies<br>&amp; senior pups':'Cats, kittens<br>&amp; senior cats'}</h3><span>Shop for ${d?'dogs':'cats'} ${ic('arrow')}</span></div><img loading="lazy" src="${U(d?'1693615775129-f2004d6e3e0b':'1536589961747-e239b2abbec2',700)}" alt=""></a>`}
 const PCIRC=[['dogfood','Dog food'],['catfood','Cat food'],['treats','Treats'],['gear','Beds & toys'],['walk','Walk'],['petcare','Grooming & vet']];
 function petsPage(){const cats=['dogfood','catfood','treats','gear','petcare'];
  return `<div class="pg v-pets">
@@ -383,7 +383,7 @@ function petsPage(){const cats=['dogfood','catfood','treats','gear','petcare'];
 /* ---------- Relay (courier, booking) ---------- */
 function expressPage(){const sv=X.filter(p=>p.c==='send'),bz=X.filter(p=>p.c==='business');
  return `<div class="pg v-express">
- <section class="rlh"><img src="${U('1617347454431-f49d7ff5c3b1',2000)}" alt=""><div class="wrap"><span class="rl-ey">Relay · Courier across Delhi NCR</span><h1>Delivery yours.<br>Riders ours.</h1><p>Picked up in 15 minutes. Delivered within the hour.</p></div></section>
+ <section class="rlh"><img src="${U('1617347454431-f49d7ff5c3b1',2000)}" alt=""><div class="wrap"><span class="rl-ey">Relay · Courier across Delhi NCR</span><h1>Anywhere in NCR.<br>Within the hour.</h1><p>A rider at your door in 15 minutes, for documents, parcels, gifts and business orders.</p></div></section>
  <section class="wrap rlc">${quoteBox()}</section>
  <section class="wrap sx"><div class="sxh"><h2>Ways to send</h2><p>Flat prices across Delhi NCR. ₹30 more when crossing between NCR cities.</p></div>
   <div class="rlsv">${sv.map(p=>`<div class="rs"><a href="#/p/${p.id}" class="rsi"><img loading="lazy" src="${U(p.img,700)}" alt=""></a><div class="rst"><span>${p.tg||'Delhi NCR'}</span><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p><div class="rsf"><b>${p.v?'From '+inr(p.p):inr(p.p)}</b>${p.v?`<a class="bk" href="#/p/${p.id}">Choose weight</a>`:BK(p.id)}</div></div></div>`).join('')}</div></section>
@@ -395,7 +395,7 @@ function expressPage(){const sv=X.filter(p=>p.c==='send'),bz=X.filter(p=>p.c==='
 const FSL=['8–10 am','10 am–12 pm','4–6 pm','6–8 pm'];
 function freshPage(){const groups=['laundry','dryclean','shoes','home'];const d=days();
  return `<div class="pg v-fresh">
- <section class="prh"><div class="wrap prhg"><div class="prht"><span class="pr-ey">Pressé · Garment care</span><h1>A house of<br><em>garment care.</em></h1><p>Every garment carries a story. We pick it up from your door, clean it to its care label and bring it back in 48 hours, folded or on a hanger.</p><div class="pr-cta"><a class="pr-btn" href="#" data-scroll="#prbk">Book a pickup</a><a class="pr-btn gh" href="#" data-scroll="#prices">See prices</a></div></div>
+ <section class="prh"><div class="wrap prhg"><div class="prht"><span class="pr-ey">Pressé · Garment care</span><h1>A house of<br><em>garment care.</em></h1><p>Your wardrobe, handled with care. We collect from your door, clean every piece to its care label and return it in 48 hours, folded or on a hanger.</p><div class="pr-cta"><a class="pr-btn" href="#" data-scroll="#prbk">Book a pickup</a><a class="pr-btn gh" href="#" data-scroll="#prices">See prices</a></div></div>
   <div class="prhi"><img src="${U('1603252109303-2751441dd157',1100)}" alt=""><img src="${U('1625036799935-37c278bf451a',700)}" alt=""></div></div></section>
  <section class="wrap prbk" id="prbk"><h3>Book a pickup</h3><form id="prf">
   <label class="fld"><span>Service</span><select name="s">${X.filter(p=>p.b==='fresh').map(p=>p.v?p.v.map(v=>`<option value="${p.id}|${v[0]}">${esc(p.n)}, ${v[0]} · ${inr(v[1])}</option>`).join(''):`<option value="${p.id}|Standard">${esc(p.n)} · ${inr(p.p)}</option>`).join('')}</select></label>
@@ -422,8 +422,8 @@ function setCat(c){HS.c=c;$$('#hc .chip').forEach(x=>x.classList.toggle('on',(x.
 function houses(){return `<section class="ph wrap"><nav class="crumb"><a href="#/">Home</a>/<span>The houses</span></nav><h1 class="h1">The houses</h1><p>Three to shop, three to book. Each has its own character, and all six share one cart and one checkout.</p></section>
  <section class="wrap" style="padding-bottom:90px"><div class="hgr"><div class="hgl"><span>Shop</span><p>Delivered in under an hour across NCR</p></div>${H.filter(h=>h.mode==='shop').map(houseCard).join('')}</div><div class="hgr"><div class="hgl"><span>Book</span><p>Pick a slot and we come to you</p></div>${H.filter(h=>h.mode==='book').map(houseCard).join('')}</div></section>`}
 function initLabBook(){$$('.lb-book').forEach(b=>{const sel=b.querySelector('.lbt'),pin=b.querySelector('.lbp'),meta=b.querySelector('.lb-meta');
- const upd=()=>{const p=byId(sel.value);meta.innerHTML=`<span>${p.inc.length} tests</span><span>Report ${p.rep.toLowerCase()}</span><span>Fasting ${p.fast.toLowerCase()}</span>`};upd();sel.onchange=upd;
- b.querySelector('.lbgo').onclick=()=>{const v=pin.value.trim();if(v&&!zone(v)){toast('We collect within Delhi NCR only for now');return}PRE.pin=v||PRE.pin;addToBag(sel.value,null,null,1)}})}
+ const upd=()=>{const p=byId(sel.value);meta.innerHTML=`<span>${/tests/.test(p.tg||'')?p.tg:p.inc.length+' tests'}</span><span>Report ${p.rep.toLowerCase()}</span><span>Fasting ${p.fast.toLowerCase()}</span>`};upd();sel.onchange=upd;
+ b.querySelectorAll('[data-lbp]').forEach(x=>x.onclick=()=>{sel.value=x.dataset.lbp;upd()});b.querySelector('.lbgo').onclick=()=>{const v=pin.value.trim();if(v&&!zone(v)){toast('We collect within Delhi NCR only for now');return}PRE.pin=v||PRE.pin;addToBag(sel.value,null,null,1)}})}
 function initHouse(){const id=HS.id;if(id==='ql')initQL();initQuote();initLabBook();
  $('#hc')&&($('#hc').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#hc .chip').forEach(x=>x.classList.toggle('on',x===b));HS.c=b.dataset.hc||'';renderHouse()});
  $$('[data-hcat]').forEach(b=>b.onclick=()=>setCat(b.dataset.hcat));
