@@ -279,21 +279,22 @@ let PRE={};
 /* ---------- landing ---------- */
 const MOS=[['ql',`${QB}img/g/cover/cover-1x.jpg`,1],['astro','1608575474456-55113364dd66'],['labs','1599556147783-7edf67c327e0'],['pets','1596854372745-0906a0593bca'],['express','1659353739926-4c7df1a645a6'],['fresh','1603252109303-2751441dd157']];
 const HIMG={ql:`${QB}img/g/p/palm.jpg`,astro:U('1678244660394-fa02a19ac24a',900),pets:U('1594592237655-9f7e51330b93',900),labs:U('1631217873436-b0fa88e71f0a',900),express:U('1617347454431-f49d7ff5c3b1',900),fresh:U('1625036799935-37c278bf451a',900)};
-function houseCard(h){const shop=h.mode==='shop';return `<a class="hc v-${h.id} rv" href="#/service/${h.id}"><div class="hci${h.real?' gy':''}"><img loading="lazy" src="${HIMG[h.id]}" alt="${h.n}"></div><div class="hct"><span class="hck">${h.v}</span>${WM(h.id)}<p>${h.tag}</p><span class="hcl">${shop?'Shop now':'Book now'} ${ic('arrow')}</span></div></a>`}
+function houseCard(h){const shop=h.mode==='shop';return `<a class="hc2 v-${h.id} rv${h.real?' gy':''}" href="#/service/${h.id}"><img loading="lazy" src="${HIMG[h.id]}" alt="${h.n}"><div class="hc2t"><span class="hck">${h.v}</span>${WM(h.id)}<p>${h.tag}</p><span class="hcl">${shop?'Shop now':'Book now'} ${ic('arrow')}</span></div></a>`}
+const HRING=[['ql',`${QB}img/g/p/palm.jpg`,1,'#d6cfdc'],['astro','1608575474456-55113364dd66',0,'#ead8b0'],['pets','1596854372745-0906a0593bca',0,'#f1cf72'],['express','1659353739926-4c7df1a645a6',0,'#f3a596'],['labs','1599556147783-7edf67c327e0',0,'#a8d2e5'],['fresh','1603252109303-2751441dd157',0,'#ead6b8']];
 function home(){
  const H2=id=>HB[id];
  const astroPicks=['astro-5-mukhi-rudraksha-mala','astro-panna-emerald-ring','astro-peacock-brass-diya','astro-amethyst-cluster'].map(byId);
  const petPicks=['pets-adult-chicken-rice-3-kg','pets-ocean-fish-cat-food-1-2-kg','pets-orthopedic-dog-bed','pets-knit-dog-sweater'].map(byId);
  const pk=['labs-full-body-checkup-essential','labs-full-body-checkup-advanced','labs-thyroid-profile'].map(byId);
  const fr=['fresh-wash-fold','fresh-shirt-dry-clean','fresh-suit-dry-clean-2-piece','fresh-silk-saree-dry-clean','fresh-lehenga-dry-clean','fresh-sneaker-spa'].map(byId);
- return `<section class="lh"><div class="wrap lhg">
-  <div class="lht"><span class="ey">Quiet Lux Plus · Delhi NCR</span>
-   <h1 class="lhh">Six houses.<br><em>One doorstep.</em></h1>
-   <p>Streetwear, sacred essentials and everything your pet needs, along with lab tests at home, same-day couriers and garment care. Each house has its own character. All six share one account, one cart and one checkout.</p>
-   <div class="lhc"><a class="lbtn" href="#/services">Explore the houses</a><a class="lbtn ln2" href="#/shop">Shop everything</a></div>
-   <div class="lhm"><div><span>Shop</span><a href="#/service/ql">Quiet Lux</a><a href="#/service/astro">Nakshatra</a><a href="#/service/pets">Wag &amp; Whisker</a></div><div><span>Book</span><a href="#/service/labs">Aarogya Labs</a><a href="#/service/express">Relay</a><a href="#/service/fresh">Pressé</a></div></div></div>
-  <div class="lhmo">${MOS.map(([id,img,loc],i)=>`<a class="mt mt${i} v-${id}" href="#/service/${id}"><img src="${loc?img:U(img,700)}" alt="${H2(id).n}"><span class="mtl">${WM(id)}<small>${H2(id).v}</small></span></a>`).join('')}</div>
- </div></section>
+ return `<section class="lh3" id="lh3"><div class="lh3glow" id="glow"></div>
+  <div class="wrap lh3t"><span class="ey">Quiet Lux Plus · Delhi NCR</span><h1 class="lhh">Six houses.<br><em>One doorstep.</em></h1><p>Streetwear, sacred essentials and everything your pet needs, along with lab tests at home, same-day couriers and garment care. One account, one cart and one checkout.</p></div>
+  <div class="rstage" id="rstage"><div class="ring" id="ring">${HRING.map(([id,img,loc],i)=>`<a class="rc v-${id}${loc?' gy':''}" href="#/service/${id}" data-i="${i}" draggable="false"><img src="${loc?img:U(img,800)}" alt="${HB[id].n}" draggable="false"><span class="rcl">${WM(id)}<small>${HB[id].v}</small></span></a>`).join('')}</div><div class="rfloor"></div></div>
+  <div class="wrap lh3b"><div class="rnow"><span id="rnk">${HB.ql.v}</span><b id="rnn">${HB.ql.n}</b><small id="rnt">${HB.ql.tag}</small></div>
+   <div class="rdots" id="rdots">${HRING.map(([id],i)=>`<button data-go="${i}" aria-label="${HB[id].n}" class="${i?'':'on'}"></button>`).join('')}</div>
+   <div class="lhc"><a class="lbtn" id="rgo" href="#/service/ql">Visit Quiet Lux</a><a class="lbtn ln2" href="#/services">All six houses</a></div></div>
+ </section>
+ <div class="hmq" aria-hidden="true"><div>${[0,1,2].map(()=>H.map(h=>`<span class="v-${h.id}">${WM(h.id)}</span><i></i>`).join('')).join('')}</div></div>
 
  <section class="sec lx"><div class="wrap"><div class="lsh rv"><span class="ey">The houses</span><h2 class="lh2">Six houses, each with<br>its own character.</h2></div>
   <div class="hgr"><div class="hgl"><span>Shop</span><p>Delivered in under an hour across NCR</p></div>${H.filter(h=>h.mode==='shop').map(houseCard).join('')}</div>
@@ -635,11 +636,30 @@ function route(){const h=location.hash.slice(1)||'/';const[path,qs]=h.split('?')
  $$('.nv').forEach(n=>n.classList.toggle('on',(n.dataset.k==='services'&&k==='services')||(k==='service'&&n.dataset.k===sg[1])||(n.dataset.k===k)));
  const T='Quiet Lux Plus · Six houses, one doorstep';
  document.title=({'':T,shop:'Shop · Quiet Lux Plus',services:'The houses · Quiet Lux Plus',checkout:'Check out · Quiet Lux Plus'})[k]||(k==='p'&&byId(sg[1])?byId(sg[1]).n+' · Quiet Lux Plus':k==='service'&&HB[sg[1]]?HB[sg[1]].n+' · Quiet Lux Plus':'Quiet Lux Plus')}
-function initHome(){const nl=$('#nl');if(nl)nl.onsubmit=e=>{e.preventDefault();e.target.reset();toast(`${ic('check')} You're on the list.`)};initQuote();initLabBook()}
+function initHome(){initRing();const nl=$('#nl');if(nl)nl.onsubmit=e=>{e.preventDefault();e.target.reset();toast(`${ic('check')} You're on the list.`)};initQuote();initLabBook()}
 function initListing(){renderList();$('#fls').addEventListener('change',e=>{const i=e.target;if(!i.dataset.f)return;const a=LQ[i.dataset.f];i.checked?a.push(i.value):a.splice(a.indexOf(i.value),1);renderList()});
  $('#srt').onchange=e=>{LQ.s=e.target.value;renderList()};
  $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clr!=null){LQ.b=[];LQ.c=[];LQ.t=[];LQ.pr=[]}else{const a=LQ[b.dataset.rmf];a.splice(a.indexOf(b.dataset.v),1)}renderList()};
  $('#fopen').onclick=()=>{$('#flt').classList.add('on');$('#flh').style.display='flex';$('#scrim').classList.add('on')}}
+function initRing(){const ring=$('#ring'),st=$('#rstage');if(!ring)return;const cards=$$('.rc',ring),N=cards.length,STEP=360/N;
+ let R=0,ang=0,vel=0,drag=false,lx=0,moved=0,target=null,pause=1.2,tilt=-4,tt=-4,last=performance.now(),cur=-1;
+ const size=()=>{const w=ring.offsetWidth;R=Math.round((w/2)/Math.tan(Math.PI/N))+(innerWidth<900?18:40);cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`)};size();addEventListener('resize',size);
+ const front=()=>((Math.round(-ang/STEP)%N)+N)%N;
+ const goTo=i=>{const base=-i*STEP;target=base+Math.round((ang-base)/360)*360;vel=0};
+ const setNow=i=>{if(i===cur)return;cur=i;const id=HRING[i][0],h=HB[id];$('#rnk').textContent=h.v;$('#rnn').textContent=h.n;$('#rnt').textContent=h.tag;$('#rgo').textContent='Visit '+h.n;$('#rgo').href='#/service/'+id;$('#glow').style.backgroundColor=HRING[i][3];$$('#rdots button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+ const tick=t=>{if(!document.body.contains(ring))return;const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!drag){if(Math.abs(vel)>.02){ang+=vel;vel*=.9;if(Math.abs(vel)<=.02){goTo(front())}}
+   else if(target!=null){const d=target-ang;ang+=d*Math.min(1,dt*5);if(Math.abs(d)<.05){ang=target;target=null;pause=3}}
+   else if(pause>0)pause-=dt;else{ang-=dt*9;if(Math.abs((ang/STEP)-Math.round(ang/STEP))<.004){pause=2.2}}}
+  tilt+=(tt-tilt)*.06;ring.style.transform=`translateZ(${-R}px) rotateX(${tilt.toFixed(2)}deg) rotateY(${ang.toFixed(2)}deg)`;
+  cards.forEach((c,i)=>{let a=((i*STEP+ang)%360+360)%360;if(a>180)a-=360;const k=Math.max(0,Math.cos(a*Math.PI/180));c.style.filter=`brightness(${(.68+.32*k).toFixed(3)})`});
+  setNow(front());requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;target=null;st.setPointerCapture(e.pointerId)});
+ st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();tt=-4+((e.clientY-r.top)/r.height-.5)*-8;if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.22;vel=dx*.22});
+ const up=()=>{if(!drag)return;drag=false;if(Math.abs(vel)<.3)goTo(front())};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);st.addEventListener('pointerleave',()=>{tt=-4});
+ cards.forEach((c,i)=>c.addEventListener('click',e=>{if(moved>6){e.preventDefault();return}if(i!==front()){e.preventDefault();goTo(i)}}));
+ $$('#rdots button').forEach(b=>b.onclick=()=>goTo(+b.dataset.go))}
+
 /* ---------- chrome ---------- */
 function openD(id){closeAll();document.body.classList.add('lock');$(id).classList.add('on');$('#scrim').classList.add('on')}
 function closeAll(){document.body.classList.remove('lock');$$('.drw.on,.srch.on,.flt.on').forEach(x=>x.classList.remove('on'));$('#scrim').classList.remove('on');$$('.nv.open').forEach(n=>n.classList.remove('open'))}
