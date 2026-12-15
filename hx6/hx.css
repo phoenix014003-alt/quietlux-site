@@ -849,3 +849,14 @@ body.brand.past .hdr.hide{transform:translateY(-105%)}
 .promo button{height:44px;padding:0 18px;border:1px solid var(--line2);font-family:var(--px);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .promo button:hover{background:#fff;color:#000}
 .pmm{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.qbox{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.qbox>*,.qform>*{min-width:0}
+.qform{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hban::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.1) 80%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 25%)}
+.steps3>div,.how>div{align-content:start}
+.qag{gap:1px;background:var(--line)}
+.qai,.qai:last-child,.qai:nth-child(4){border:0;background:#000}
+.qai:hover{background:var(--s1)}
+.sl .bg img.op{object-position:center 78%}
+@media (max-width:900px){.qbox{grid-template-columns:minmax(0,1fr)}.qform{grid-template-columns:repeat(2,minmax(0,1fr))}.seg label{padding:10px 10px}.seg b{font-size:13px}.qai{border:0}}
