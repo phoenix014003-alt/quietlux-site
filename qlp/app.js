@@ -290,7 +290,7 @@ function home(){
   <div class="lht"><span class="ey">Quiet Lux Plus · Delhi NCR</span>
    <h1 class="lhh">Six houses.<br><em>One doorstep.</em></h1>
    <p>Streetwear, sacred essentials and everything your pet needs, along with lab tests at home, same-day couriers and garment care. Each house has its own character. All six share one account, one cart and one checkout.</p>
-   <div class="lhc"><a class="lb" href="#/services">Explore the houses</a><a class="lb ln2" href="#/shop">Shop everything</a></div>
+   <div class="lhc"><a class="lbtn" href="#/services">Explore the houses</a><a class="lbtn ln2" href="#/shop">Shop everything</a></div>
    <div class="lhm"><div><span>Shop</span><a href="#/service/ql">Quiet Lux</a><a href="#/service/astro">Nakshatra</a><a href="#/service/pets">Wag &amp; Whisker</a></div><div><span>Book</span><a href="#/service/labs">Aarogya Labs</a><a href="#/service/express">Relay</a><a href="#/service/fresh">Pressé</a></div></div></div>
   <div class="lhmo">${MOS.map(([id,img,loc],i)=>`<a class="mt mt${i} v-${id}" href="#/service/${id}"><img src="${loc?img:U(img,700)}" alt="${H2(id).n}"><span class="mtl">${WM(id)}<small>${H2(id).v}</small></span></a>`).join('')}</div>
  </div></section>
