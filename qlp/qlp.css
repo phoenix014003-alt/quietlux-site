@@ -1444,3 +1444,12 @@ body.t-astro .hdr,body.t-labs .hdr,body.t-pets .hdr,body.t-express .hdr,body.t-f
  .hmq{padding:18px 0}.hmq span .wm{font-size:20px}.hmq>div{gap:28px}
  .hc2{aspect-ratio:4/4.4}
 }
+.lh3{padding:36px 0 40px}
+.lh3t .lhh{font-size:clamp(46px,5.6vw,96px);margin:16px 0 14px}
+.lh3t p{font-size:15.5px}
+.rstage{height:clamp(330px,33vw,470px);margin-top:22px}
+.ring{width:clamp(190px,17.5vw,262px)}
+.rc.gy,.hc2.gy{background:#8e8e8e}
+.rc.gy img,.hc2.gy img{object-fit:cover;padding:0}
+.hc2.gy img{object-position:center 30%}
+@media (max-width:900px){.lh3t .lhh{font-size:clamp(44px,12vw,60px)}.rstage{height:320px}.ring{width:186px}}
