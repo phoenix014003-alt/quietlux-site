@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nakshatra. Written in the stars</title><meta name="description" content="A working brass chakra, set to the real sky. Find your birth star, draw three cards, and shop rudraksha, gemstones and puja essentials.">
+<meta name="theme-color" content="#1a2140"><link rel="icon" href="icon.svg"><link rel="preload" href="f/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head><body class="load">
+<a class="skip" href="#shop">Skip to the shop</a>
+<header id="top"><a href="#sky" class="mk">Nakshatra</a><nav id="nav"><a href="#birth">Birth star</a><a href="#cards">Cards</a><a href="#today">Today</a><a href="#shop">Shop</a><a href="#read">Readings</a></nav><button id="bagb" aria-haspopup="dialog">Bag <span id="bagn">0</span></button></header>
+<canvas id="wheel" aria-hidden="true"></canvas>
+<main>
+<section id="sky" class="night"><div class="hero"><h1><span class="wm" aria-label="Nakshatra"></span><span class="tag">Written in the stars</span></h1>
+ <p class="lead">A working chakra, set to the sky above you this minute.</p><div class="now" id="now" aria-live="off"></div><a class="btn" href="#birth">Turn it to your birth</a></div></section>
+<section id="rings" class="night"><div class="step" data-k="0"><h2>Twenty-seven stars</h2><p>The Moon visits a new one almost every night. The star it was standing in when you were born is your nakshatra. That is where this whole house gets its name.</p></div>
+ <div class="step" data-k="1"><h2>Twelve signs</h2><p>The Sun takes a year to walk this ring and spends about a month in each room. Look for the ram, the scales, the archer.</p></div>
+ <div class="step" data-k="2"><h2>Nine stones</h2><p>Each graha has its gem. <span id="gw">They are sitting where the planets really are right now.</span></p><ul id="gl"></ul></div></section>
+<section id="birth" class="night"><div class="bw"><form id="bf" novalidate><h2>When did you arrive?</h2><p>Give the wheel a date, a time and a place. It will turn to the sky you were born under.</p>
+ <label>Date of birth<input type="date" id="bd" min="1900-01-01" required></label>
+ <div class="two"><label>Time<input type="time" id="bt"></label><label class="ck"><input type="checkbox" id="bn">I don’t know the time</label></div>
+ <label>Place<input id="bp" list="cl" autocomplete="off" placeholder="Start typing a city" required><datalist id="cl"></datalist></label>
+ <p class="err" id="be" role="alert"></p><button class="btn">Turn the wheel</button><small>Worked out on your phone or computer. Nothing is sent anywhere.</small></form><div id="br" hidden tabindex="-1"></div></div></section>
+<section id="cards" class="night"><div class="stk"><div class="ch"><h2>Ask the cards</h2><p id="cp">Hold a question in your head. Spin the deck, then choose three.</p><button class="lnk" id="cr" hidden>Shuffle and ask again</button></div>
+ <div class="slots" id="slots"><div class="slot"><b>What was</b><i></i><p></p></div><div class="slot"><b>What is</b><i></i><p></p></div><div class="slot"><b>What comes</b><i></i><p></p></div></div><div class="deck" id="deck"></div></div></section>
+<section id="today" class="sun"><div class="tw"><h2 id="th">Today</h2><p id="tl"></p><div id="arc"></div><dl id="tp"></dl><label class="cs">Shown for<select id="tc"></select></label></div></section>
+<section id="shop" class="leaf"><div class="sh"><h2>The shelf</h2><p>Rudraksha, stones and the things a home altar needs. Every gemstone comes with its certificate.</p><div class="fl" id="fl" role="group" aria-label="Filter"></div></div><div class="gd" id="gd"></div></section>
+<section id="read" class="dusk"><div class="rh"><h2>Or ask a person</h2><p>A chart tells you where things stood. An astrologer tells you what to do on Tuesday.</p></div><div class="rl" id="rl"></div></section>
+<footer id="end" class="night"><p class="fw" aria-hidden="true"></p><div class="ft"><p>Nakshatra, a house of Quiet Lux Plus. Delhi NCR.</p><p>Concept site. Prices and pieces are placeholders until the range is final. Astrology is tradition, not medical, legal or financial advice.</p><a class="lnk" href="#sky">Back to the sky</a></div></footer>
+</main>
+<dialog id="bag"><div class="bg"><header><h2>Your bag</h2><button class="lnk" id="bx">Close</button></header><div id="bi"></div></div></dialog><div id="say" role="status"></div>
+<script type="module" src="app.js"></script></body></html>

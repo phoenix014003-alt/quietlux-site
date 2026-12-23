@@ -1,0 +1,22 @@
+{
+  "name": "nk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/im-fell-double-pica": "^5.3.1",
+    "@fontsource/im-fell-dw-pica": "^5.3.1",
+    "@fontsource/im-fell-french-canon": "^5.3.1",
+    "@fontsource/im-fell-great-primer-sc": "^5.3.1",
+    "@fontsource/tiro-devanagari-sanskrit": "^5.3.1",
+    "astronomy-engine": "^2.1.19",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
