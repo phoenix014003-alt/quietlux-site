@@ -1,5 +1,27 @@
 [
  {
+  "tags": [
+   "3D",
+   "Real astronomy",
+   "Booking",
+   "Cart"
+  ],
+  "stack": "Custom code",
+  "id": "nakshatra",
+  "name": "Nakshatra",
+  "url": "https://nakshatra-stars.vercel.app",
+  "niche": "Astrology",
+  "kind": "Client demo",
+  "date": "2026-12-23",
+  "blurb": "A working brass chakra set to the real sky. Find your birth star, draw three cards, check today’s panchang and shop.",
+  "color": [
+   "#1a2140",
+   "#d9b06a"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
   "id": "quietluxplus",
   "name": "Quiet Lux Plus",
   "url": "https://quietluxplus.vercel.app",
