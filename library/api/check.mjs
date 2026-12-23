@@ -1,8 +1,8 @@
 // Is each listed site up, how fast did it answer, and may it be shown in a frame?
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-const sites = JSON.parse(readFileSync(join(process.cwd(), 'sites.json'), 'utf8'));
+const RAW = 'https://raw.githubusercontent.com/phoenix014003-alt/quietlux-site/main/library/sites.json';
+const load = () => fetch(RAW).then(r => r.json());
 export default async function handler(req, res) {
+  const sites = await load();
   const out = {};
   await Promise.all(sites.filter(s => s.url).map(async s => {
     const t = Date.now();

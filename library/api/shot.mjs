@@ -1,10 +1,10 @@
 // Real screenshot of a site in sites.json. Only listed sites, so this is not an open proxy.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import chromium from '@sparticuz/chromium';
 import puppeteer from 'puppeteer-core';
-const sites = JSON.parse(readFileSync(join(process.cwd(), 'sites.json'), 'utf8'));
+const RAW = 'https://raw.githubusercontent.com/phoenix014003-alt/quietlux-site/main/library/sites.json';
+const load = () => fetch(RAW).then(r => r.json());
 export default async function handler(req, res) {
+  const sites = await load();
   const q = new URL(req.url, 'http://x').searchParams;
   const s = sites.find(x => x.id === q.get('id') && x.url);
   if (!s) return res.status(404).json({ error: 'Unknown site' });
