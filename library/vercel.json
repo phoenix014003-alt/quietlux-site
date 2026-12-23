@@ -1,0 +1,2 @@
+{"functions":{"api/shot.mjs":{"memory":2048,"maxDuration":90,"includeFiles":"{node_modules/@sparticuz/chromium/bin/**,sites.json}"},"api/check.mjs":{"maxDuration":30,"includeFiles":"sites.json"}},
+"headers":[{"source":"/shots/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400, stale-while-revalidate=604800"}]}]}

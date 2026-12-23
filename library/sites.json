@@ -1,0 +1,377 @@
+[
+ {
+  "id": "quietluxplus",
+  "name": "Quiet Lux Plus",
+  "url": "https://quietluxplus.vercel.app",
+  "niche": "Multi-brand",
+  "kind": "Client demo",
+  "date": "2026-12-15",
+  "blurb": "Six stores under one roof: fashion, astrology, pets, pathology, courier and laundry, each with its own design, one shared checkout.",
+  "tags": [
+   "3D",
+   "Booking",
+   "Cart",
+   "Six brands"
+  ],
+  "color": [
+   "#f6f1e8",
+   "#7a2e3b"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "quietlux",
+  "name": "Quiet Lux",
+  "url": "https://quietlux.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Client demo",
+  "date": "2026-12-11",
+  "blurb": "Premium hoodies and tees with a rotating 3D showcase and a cloud vault in every tag.",
+  "tags": [
+   "3D",
+   "Animation",
+   "Drops"
+  ],
+  "color": [
+   "#0a0a0c",
+   "#b7a2e8"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "cervyx",
+  "name": "CERVYX",
+  "url": "https://cervyx.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Concept",
+  "date": "2026-12-05",
+  "blurb": "Heavyweight hoodies, boxy tees and cargos in a pixel-type streetwear store.",
+  "tags": [
+   "Cart",
+   "Pixel type"
+  ],
+  "color": [
+   "#ecebe7",
+   "#5e1a1f"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "ivory-indigo",
+  "name": "Ivory & Indigo",
+  "url": "https://ivory-indigo.vercel.app",
+  "niche": "Home decor",
+  "kind": "Concept",
+  "date": "2026-12-04",
+  "blurb": "Hand-painted porcelain, lighting and glassware in an ivory and indigo store.",
+  "tags": [
+   "Cart",
+   "Editorial"
+  ],
+  "color": [
+   "#f4eee3",
+   "#1d2558"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "gravy-stories",
+  "name": "Gravy Stories",
+  "url": "https://gravystories-akshar.vercel.app",
+  "niche": "Food",
+  "kind": "Concept",
+  "date": "2026-12-01",
+  "blurb": "Ready-to-cook Indian gravies and biryanis told through a 3D, scroll-led site.",
+  "tags": [
+   "3D",
+   "Animation"
+  ],
+  "color": [
+   "#c8451b",
+   "#ffd9a0"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "voltara",
+  "name": "Voltara",
+  "url": "https://voltara-store.vercel.app",
+  "niche": "Electronics",
+  "kind": "Concept",
+  "date": "2026-12-01",
+  "blurb": "Earbuds, chargers and desk gear, with collections, search, order tracking and warranty pages.",
+  "tags": [
+   "Cart",
+   "Search"
+  ],
+  "color": [
+   "#f3f3f1",
+   "#d81f26"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "lumora",
+  "name": "Lumora",
+  "url": "https://lumora-blue-one.vercel.app",
+  "niche": "Beauty",
+  "kind": "Concept",
+  "blurb": "Science-led skincare for Indian skin, with shop by concern and an ingredient search.",
+  "tags": [
+   "Cart",
+   "Search",
+   "Journal"
+  ],
+  "color": [
+   "#12352a",
+   "#c9a45c"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "zenzy",
+  "name": "ZENZY",
+  "url": "https://zenzy-phi.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Concept",
+  "blurb": "Unisex streetwear in black, burgundy and leather, with a walk-through 3D showroom.",
+  "tags": [
+   "3D",
+   "Cart",
+   "Size guide"
+  ],
+  "color": [
+   "#120c0d",
+   "#6d1f2b"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "havvok",
+  "name": "HAVVOK",
+  "url": "https://havvok.in",
+  "niche": "Streetwear",
+  "kind": "Live store",
+  "blurb": "Oversized tees and fleece hoodies, sold on its own domain.",
+  "tags": [
+   "Cart",
+   "Order tracking"
+  ],
+  "color": [
+   "#111111",
+   "#d92b2b"
+  ],
+  "stack": "Shopify"
+ },
+ {
+  "id": "kavita-tarot",
+  "name": "Kavita Tarot Reader",
+  "url": "https://kavitatarotreader.com",
+  "niche": "Astrology",
+  "kind": "Live store",
+  "blurb": "Tarot readings, crystals and healing bracelets, with readings delivered on WhatsApp.",
+  "tags": [
+   "Cart",
+   "WhatsApp",
+   "Services"
+  ],
+  "color": [
+   "#2a1838",
+   "#d8b25c"
+  ],
+  "stack": "Shopify"
+ },
+ {
+  "id": "radiant-imaging",
+  "name": "Radiant Imaging",
+  "url": "https://radiant-imaging.vercel.app",
+  "niche": "Healthcare",
+  "kind": "Concept",
+  "blurb": "A diagnostic centre in Raigarh: CT, sonography, X-ray, ECG and consultations.",
+  "tags": [
+   "Services",
+   "Hindi + English"
+  ],
+  "color": [
+   "#0d3b66",
+   "#7fd1e0"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "iinara",
+  "name": "IINARA",
+  "url": "https://u965-auuyv7-hv.myshopify.com",
+  "niche": "Couture",
+  "kind": "Concept",
+  "date": "2026-11-28",
+  "blurb": "Zardozi anarkalis and shararas in wine, sand and gold, framed in arches.",
+  "tags": [
+   "Cart",
+   "WhatsApp",
+   "Bridal"
+  ],
+  "color": [
+   "#1a0f0d",
+   "#d9b58c"
+  ],
+  "stack": "Shopify"
+ },
+ {
+  "id": "asma-hussain",
+  "name": "House of Asma Hussain",
+  "niche": "Couture",
+  "kind": "Concept",
+  "date": "2026-11-26",
+  "blurb": "Gharara couture from Lucknow: arched frames, candlelit colours and private appointments.",
+  "tags": [
+   "WhatsApp",
+   "Appointments",
+   "Bridal"
+  ],
+  "color": [
+   "#0f0a07",
+   "#c8a04e"
+  ],
+  "stack": "Shopify"
+ },
+ {
+  "id": "aranya",
+  "name": "Aranya",
+  "niche": "Couture",
+  "kind": "Concept",
+  "date": "2026-11-26",
+  "blurb": "Trousseau couture from New Delhi, with collections told as chapters.",
+  "tags": [
+   "Made to measure",
+   "Appointments",
+   "Bridal"
+  ],
+  "color": [
+   "#121b3a",
+   "#f4efe4"
+  ],
+  "stack": "Shopify"
+ },
+ {
+  "id": "akshar",
+  "name": "Akshar",
+  "url": "https://akshar-sma.vercel.app",
+  "niche": "Agency",
+  "kind": "Our own",
+  "date": "2026-11-28",
+  "blurb": "Our own site: who we are, what we do and selected work.",
+  "tags": [
+   "Hindi + English",
+   "Animation"
+  ],
+  "color": [
+   "#0c0b09",
+   "#c9a24f"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "pylab",
+  "name": "PyLab",
+  "url": "https://pylab-compiler.vercel.app",
+  "niche": "Tools",
+  "kind": "Our own",
+  "date": "2026-12-09",
+  "blurb": "A Python compiler in the browser that explains every error in plain English.",
+  "tags": [
+   "Web app"
+  ],
+  "color": [
+   "#101725",
+   "#ffd343"
+  ],
+  "stack": "Custom code"
+ },
+ {
+  "id": "qlux6",
+  "name": "Six-brand marketplace",
+  "url": "https://qlux6.vercel.app",
+  "niche": "Multi-brand",
+  "kind": "Client demo",
+  "date": "2026-12-13",
+  "blurb": "Black and white marketplace with six fashion brands.",
+  "tags": [
+   "Cart"
+  ],
+  "color": [
+   "#111111",
+   "#ffffff"
+  ],
+  "stack": "Custom code",
+  "of": "quietluxplus"
+ },
+ {
+  "id": "6in1qlux",
+  "name": "First six-in-one draft",
+  "url": "https://6in1qlux.vercel.app",
+  "niche": "Multi-brand",
+  "kind": "Client demo",
+  "date": "2026-12-13",
+  "blurb": "The first take on the suite.",
+  "tags": [
+   "Cart"
+  ],
+  "color": [
+   "#111111",
+   "#ffffff"
+  ],
+  "stack": "Custom code",
+  "of": "quietluxplus"
+ },
+ {
+  "id": "houdini6",
+  "name": "Colour draft",
+  "url": "https://houdini6.vercel.app",
+  "niche": "Multi-brand",
+  "kind": "Client demo",
+  "date": "2026-12-15",
+  "blurb": "The bright version, before the redesign.",
+  "tags": [
+   "Booking"
+  ],
+  "color": [
+   "#ffffff",
+   "#e2562b"
+  ],
+  "stack": "Custom code",
+  "of": "quietluxplus"
+ },
+ {
+  "id": "quiet-lux-1",
+  "name": "First demo",
+  "url": "https://quiet-lux.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Client demo",
+  "date": "2026-12-09",
+  "blurb": "The first concept shown to the client.",
+  "tags": [],
+  "color": [
+   "#111111",
+   "#ffffff"
+  ],
+  "stack": "Custom code",
+  "of": "quietlux"
+ },
+ {
+  "id": "cervix-demo",
+  "name": "First demo",
+  "url": "https://cervix-demo.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Concept",
+  "date": "2026-12-05",
+  "blurb": "Earlier version, before the name was confirmed.",
+  "tags": [],
+  "color": [
+   "#f2f1ee",
+   "#d7ff3a"
+  ],
+  "stack": "Custom code",
+  "of": "cervyx"
+ }
+]
