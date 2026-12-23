@@ -2,6 +2,28 @@
  {
   "tags": [
    "3D",
+   "Booking",
+   "Cart",
+   "Light"
+  ],
+  "stack": "Custom code",
+  "id": "presse",
+  "name": "Pressé",
+  "url": "https://presse-laundry.vercel.app",
+  "niche": "Laundry",
+  "kind": "Client demo",
+  "date": "2026-12-23",
+  "blurb": "A laundry service in full 3D: a spinning washing machine inside the headline, irons that smooth the page as you scroll, a steam press and a moving garment rail.",
+  "color": [
+   "#0066cc",
+   "#c9e0ee"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
+  "tags": [
+   "3D",
    "360 view",
    "Cart",
    "Dark"
