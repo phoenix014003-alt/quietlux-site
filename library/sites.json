@@ -2,6 +2,28 @@
  {
   "tags": [
    "3D",
+   "360 view",
+   "Cart",
+   "Dark"
+  ],
+  "stack": "Custom code",
+  "id": "quietlux-3d",
+  "name": "Quiet Lux 3D",
+  "url": "https://quietlux-3d.vercel.app",
+  "niche": "Streetwear",
+  "kind": "Client demo",
+  "date": "2026-12-23",
+  "blurb": "The Quiet Lux store rebuilt in full 3D: hoodies that form from particles, an LED runway, a 19-colour spiral and a QR tag that grows into a city.",
+  "color": [
+   "#111111",
+   "#c3269a"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
+  "tags": [
+   "3D",
    "Real astronomy",
    "Booking",
    "Cart"
