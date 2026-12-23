@@ -17,7 +17,9 @@
    "#f6f1e8",
    "#7a2e3b"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "quietlux",
@@ -36,7 +38,9 @@
    "#0a0a0c",
    "#b7a2e8"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "cervyx",
@@ -54,7 +58,9 @@
    "#ecebe7",
    "#5e1a1f"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "ivory-indigo",
@@ -72,7 +78,9 @@
    "#f4eee3",
    "#1d2558"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "gravy-stories",
@@ -87,10 +95,12 @@
    "Animation"
   ],
   "color": [
-   "#c8451b",
-   "#ffd9a0"
+   "#2f5a1c",
+   "#f0a020"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "voltara",
@@ -108,7 +118,9 @@
    "#f3f3f1",
    "#d81f26"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "lumora",
@@ -126,7 +138,9 @@
    "#12352a",
    "#c9a45c"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "zenzy",
@@ -144,7 +158,10 @@
    "#120c0d",
    "#6d1f2b"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true,
+  "frame": false
  },
  {
   "id": "havvok",
@@ -161,7 +178,10 @@
    "#111111",
    "#d92b2b"
   ],
-  "stack": "Shopify"
+  "stack": "Shopify",
+  "shot": true,
+  "mshot": true,
+  "frame": false
  },
  {
   "id": "kavita-tarot",
@@ -176,10 +196,13 @@
    "Services"
   ],
   "color": [
-   "#2a1838",
-   "#d8b25c"
+   "#4a1758",
+   "#e5b34a"
   ],
-  "stack": "Shopify"
+  "stack": "Shopify",
+  "shot": true,
+  "mshot": true,
+  "frame": false
  },
  {
   "id": "radiant-imaging",
@@ -193,15 +216,16 @@
    "Hindi + English"
   ],
   "color": [
-   "#0d3b66",
-   "#7fd1e0"
+   "#0f2a6b",
+   "#e0202f"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "iinara",
   "name": "IINARA",
-  "url": "https://u965-auuyv7-hv.myshopify.com",
   "niche": "Couture",
   "kind": "Concept",
   "date": "2026-11-28",
@@ -215,7 +239,9 @@
    "#1a0f0d",
    "#d9b58c"
   ],
-  "stack": "Shopify"
+  "stack": "Shopify",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "asma-hussain",
@@ -233,7 +259,9 @@
    "#0f0a07",
    "#c8a04e"
   ],
-  "stack": "Shopify"
+  "stack": "Shopify",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "aranya",
@@ -251,7 +279,9 @@
    "#121b3a",
    "#f4efe4"
   ],
-  "stack": "Shopify"
+  "stack": "Shopify",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "akshar",
@@ -269,7 +299,9 @@
    "#0c0b09",
    "#c9a24f"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "pylab",
@@ -286,7 +318,9 @@
    "#101725",
    "#ffd343"
   ],
-  "stack": "Custom code"
+  "stack": "Custom code",
+  "shot": true,
+  "mshot": true
  },
  {
   "id": "qlux6",
@@ -304,7 +338,9 @@
    "#ffffff"
   ],
   "stack": "Custom code",
-  "of": "quietluxplus"
+  "of": "quietluxplus",
+  "shot": true,
+  "mshot": false
  },
  {
   "id": "6in1qlux",
@@ -322,7 +358,9 @@
    "#ffffff"
   ],
   "stack": "Custom code",
-  "of": "quietluxplus"
+  "of": "quietluxplus",
+  "shot": true,
+  "mshot": false
  },
  {
   "id": "houdini6",
@@ -340,7 +378,9 @@
    "#e2562b"
   ],
   "stack": "Custom code",
-  "of": "quietluxplus"
+  "of": "quietluxplus",
+  "shot": true,
+  "mshot": false
  },
  {
   "id": "quiet-lux-1",
@@ -356,7 +396,9 @@
    "#ffffff"
   ],
   "stack": "Custom code",
-  "of": "quietlux"
+  "of": "quietlux",
+  "shot": true,
+  "mshot": false
  },
  {
   "id": "cervix-demo",
@@ -372,6 +414,8 @@
    "#d7ff3a"
   ],
   "stack": "Custom code",
-  "of": "cervyx"
+  "of": "cervyx",
+  "shot": true,
+  "mshot": false
  }
 ]
