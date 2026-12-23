@@ -22,7 +22,7 @@ p{margin:0}
 .ic[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171006}
 
 .hero{padding:clamp(20px,4vw,56px) 0 0}
-.hero h1{font-size:clamp(40px,7.4vw,112px);text-transform:uppercase;padding:0 var(--pad);max-width:11ch}
+.hero h1{font-size:clamp(40px,7.4vw,112px);text-transform:uppercase;padding:0 var(--pad);max-width:14ch}
 .hero>p{padding:18px var(--pad) 0;color:var(--mute);max-width:60ch;font-size:clamp(16px,1.4vw,19px)}
 .reel{display:flex;gap:clamp(12px,1.4vw,22px);overflow-x:auto;padding:36px var(--pad) 26px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:var(--pad)}
 .reel::-webkit-scrollbar{display:none}
