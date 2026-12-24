@@ -24,7 +24,7 @@ export class Box{
    if(k==='f'){const l=mesh(new T.PlaneGeometry(1.92,2.44),std('#fff',{map:this.labelT,roughness:.55}),[1.62,BH*.5,TH/2+.008],0,0);p.add(l);this.label=l}
    g.add(a);this.w.push({p,fp,long})});
   // string
-  const sm=this.strM=std('#ff4a1c',{roughness:.55});duoNum(sm,'emissiveIntensity',0,.9);sm.emissive.set('#ff4a1c');const R=.045,x=BW/2+.06,z=BD/2+.06,y0=.0,y1=BH+TH+.08;const loop=(a,ax)=>{const c=.12,P=[];const pt=(u,v)=>P.push(ax?new T.Vector3(.0,v,u):new T.Vector3(u,v,0));const e=(u0,v0,u1,v1)=>{for(let i=0;i<=10;i++)pt(lerp(u0,u1,i/10),lerp(v0,v1,i/10))};e(0,y1,a-c,y1);e(a,y1-c,a,y0+c);e(a-c,y0,-a+c,y0);e(-a,y0+c,-a,y1-c);e(-a+c,y1,-.02,y1);return P};
+  const sm=this.strM=std('#ff4a1c',{roughness:.55});duoNum(sm,'emissiveIntensity',0,.9,1);sm.emissive.set('#ff4a1c');const R=.045,x=BW/2+.06,z=BD/2+.06,y0=.0,y1=BH+TH+.08;const loop=(a,ax)=>{const c=.12,P=[];const pt=(u,v)=>P.push(ax?new T.Vector3(.0,v,u):new T.Vector3(u,v,0));const e=(u0,v0,u1,v1)=>{for(let i=0;i<=10;i++)pt(lerp(u0,u1,i/10),lerp(v0,v1,i/10))};e(0,y1,a-c,y1);e(a,y1-c,a,y0+c);e(a-c,y0,-a+c,y0);e(-a,y0+c,-a,y1-c);e(-a+c,y1,-.02,y1);return P};
   this.st=[];const add=(pts,r=R,seg=220)=>{const m=mesh(tube(pts,r,seg,8),sm);m.userData.n=m.geometry.index.count;this.st.push(m);g.add(m)};add(loop(x,0));add(loop(z,1));
   for(const s of[-1,1]){add([[0,y1+.03,0],[s*.35,y1+.36,.12],[s*.95,y1+.46,.3],[s*1.12,y1+.2,.12],[s*.6,y1+.06,-.08],[0,y1+.08,0]],R,70);add([[0,y1+.05,0],[s*.3,y1+.1,.4],[s*.55,y1+.05,.85],[s*.5,y1+.03,1.25]],R,40)}g.add(this.kn=mesh(new T.SphereGeometry(.1,16,12),sm,[0,y1+.07,0]));
   this.open(0)}

@@ -3,8 +3,9 @@ export const PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>
 export const small=innerWidth<=820||matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<=820;
 export const C=s=>new T.Color(s),night={v:0,to:0};
 // a colour that has a day and a night version
-const duo=[];export const dn=(m,k,a,b)=>{duo.push([m[k],C(a),C(b)]);m[k].copy(C(a));return m};export const duoNum=(o,k,a,b)=>duo.push([o,k,a,b]);
-export const applyNight=()=>{for(const d of duo)d.length===3?d[0].copy(d[1]).lerp(d[2],night.v):d[0][d[1]]=lerp(d[2],d[3],night.v)};
+// (last argument 1 = follows the room lights, which only dim once the box is open and the map is up)
+export const lit={v:0};const duo=[],duoL=[];export const dn=(m,k,a,b,L)=>{(L?duoL:duo).push([m[k],C(a),C(b)]);m[k].copy(C(a));return m};export const duoNum=(o,k,a,b,L)=>(L?duoL:duo).push([o,k,a,b]);
+const put=(A,v)=>{for(const d of A)d.length===3?d[0].copy(d[1]).lerp(d[2],v):d[0][d[1]]=lerp(d[2],d[3],v)};export const applyNight=()=>put(duo,night.v),applyLit=()=>put(duoL,lit.v);
 export const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 export const tex=(c,srgb=1,rep)=>{const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}return t};
 export const logoPath=new Path2D(LOGO);export const drawLogo=(x,cx,cy,w,col)=>{const k=w/2524;x.save();x.translate(cx-w/2-30*k,cy-309*k-30*k);x.scale(k,k);x.fillStyle=col;x.fill(logoPath);x.restore()};
