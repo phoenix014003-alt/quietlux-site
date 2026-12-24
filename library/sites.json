@@ -2,6 +2,28 @@
  {
   "tags": [
    "3D",
+   "Maps",
+   "Tracking",
+   "Dark and light"
+  ],
+  "stack": "Custom code",
+  "id": "relay",
+  "name": "Relay",
+  "url": "https://relay-delivers.vercel.app",
+  "niche": "Courier",
+  "kind": "Client demo",
+  "date": "2026-12-24",
+  "blurb": "A courier site where the parcel opens and the map is inside. Type “courier from Gurugram to Mumbai” and a string lays itself along the real highways, then follow the parcel town by town or fly over a 3D neighbourhood for ten-minute drops.",
+  "color": [
+   "#1236ff",
+   "#ff4a1c"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
+  "tags": [
+   "3D",
    "Game",
    "Catalogue",
    "Cart"
