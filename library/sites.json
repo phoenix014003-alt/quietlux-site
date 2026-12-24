@@ -3,8 +3,8 @@
   "tags": [
    "3D",
    "Game",
-   "Cart",
-   "Light"
+   "Catalogue",
+   "Cart"
   ],
   "stack": "Custom code",
   "id": "wag",
@@ -13,7 +13,7 @@
   "niche": "Pets",
   "kind": "Client demo",
   "date": "2026-12-24",
-  "blurb": "A pet shop you can pet: 3D fur that combs your pet’s name into the coat, old-master paintings cut into paper theatre, a greyhound that fetches products and a hound that pulls the cart.",
+  "blurb": "A pet shop you can pet: 3D fur that combs your pet’s name into the coat, a greyhound that fetches products, and a 54-product catalogue where every room has its own paper-cut sign. Swipe, tap the arrows or scroll.",
   "color": [
    "#e9560c",
    "#ffe9c6"
