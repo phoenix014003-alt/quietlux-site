@@ -2,6 +2,28 @@
  {
   "tags": [
    "3D",
+   "Game",
+   "Cart",
+   "Light"
+  ],
+  "stack": "Custom code",
+  "id": "wag",
+  "name": "Wag & Whisker",
+  "url": "https://wag-whisker.vercel.app",
+  "niche": "Pets",
+  "kind": "Client demo",
+  "date": "2026-12-24",
+  "blurb": "A pet shop you can pet: 3D fur that combs your pet’s name into the coat, old-master paintings cut into paper theatre, a greyhound that fetches products and a hound that pulls the cart.",
+  "color": [
+   "#e9560c",
+   "#ffe9c6"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
+  "tags": [
+   "3D",
    "Booking",
    "Cart",
    "Light"
