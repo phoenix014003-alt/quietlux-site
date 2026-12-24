@@ -1,0 +1,1 @@
+{"name":"relay","private":true,"type":"module","dependencies":{"@mapbox/vector-tile":"^3.0.0","esbuild":"^0.28.2","pbf":"^5.2.1","three":"^0.188.0"}}

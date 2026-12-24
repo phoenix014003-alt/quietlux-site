@@ -1,0 +1,31 @@
+// real streets and buildings: vector tiles from OpenFreeMap (OpenStreetMap data)
+import {PbfReader as Pbf} from 'pbf';import {VectorTile} from '@mapbox/vector-tile';
+export const N=3,EX=4096,RW={motorway:3.2,trunk:3,primary:2.6,secondary:2.1,tertiary:1.6,minor:1,service:.6,busway:1};
+export const tile=(lo,la)=>{const r=la*Math.PI/180;return[(lo+180)/360*16384,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*16384]};
+const nice=p=>p['name_en']||p['name:en']||p['name:latin']||p.name;
+const clip=(l)=>{const o=[];let c=null;for(let i=1;i<l.length;i++){let[ax,ay]=l[i-1],[bx,by]=l[i],t0=0,t1=1,dx=bx-ax,dy=by-ay,ok=1;for(const[p,q]of[[-dx,ax],[dx,EX-ax],[-dy,ay],[dy,EX-ay]]){if(p===0){if(q<0)ok=0}else{const r=q/p;if(p<0){if(r>t1)ok=0;else if(r>t0)t0=r}else{if(r<t0)ok=0;else if(r<t1)t1=r}}}if(!ok){c=null;continue}const a=[ax+dx*t0,ay+dy*t0],b=[ax+dx*t1,ay+dy*t1];if(!c||t0>0){c=[a];o.push(c)}c.push(b);if(t1<1)c=null}return o};
+export async function load(lo,la,{local,cap=12000}={}){const[fx,fy]=tile(lo,la),X=Math.floor(fx),Y=Math.floor(fy);let T;const D={x:X-1,y:Y-1,la,b:[],r:[],p:[],g:[],w:[]};
+ if(!local){const j=await(await fetch('https://tiles.openfreemap.org/planet')).json();T=j.tiles[0]}
+ await Promise.all([...Array(N*N).keys()].map(async k=>{const i=k%N,j=k/N|0,x=D.x+i,y=D.y+j;const u=local?`${local}/${x}-${y}.pbf`:T.replace('{z}',14).replace('{x}',x).replace('{y}',y);const res=await fetch(u);if(!res.ok)throw Error('tile '+res.status);read(new VectorTile(new Pbf(new Uint8Array(await res.arrayBuffer()))),i,j,D)}));
+ D.b.sort((a,b)=>b.a-a.a);D.b.length=Math.min(D.b.length,cap);return D}
+export function read(v,i,j,D){const ox=i*EX,oy=j*EX,each=(n,f)=>{const L=v.layers[n];if(!L)return;const s=EX/L.extent;for(let k=0;k<L.length;k++){const q=L.feature(k);f(q.properties,()=>q.loadGeometry().map(r=>r.map(p=>[p.x*s,p.y*s])),q.type)}};
+ const area=r=>{let a=0;for(let k=0,l=r.length-1;k<r.length;l=k++)a+=(r[l][0]-r[k][0])*(r[l][1]+r[k][1]);return a/2};
+ const polys=(g)=>{const o=[];for(const r of g()){const a=area(r);if(a<0){if(o.length)o.at(-1).push(r)}else o.push([r])}return o};
+ each('building',(p,g)=>{if(p.hide_3d)return;for(const P of polys(g)){const a=Math.abs(area(P[0]));let cx=0,cy=0;for(const q of P[0]){cx+=q[0];cy+=q[1]}cx/=P[0].length;cy/=P[0].length;if(a<90||cx<0||cy<0||cx>=EX||cy>=EX)continue;let h0=p.render_height||5;if(h0<=5){const z=Math.abs(Math.sin(cx*12.9+cy*78.2)*43758.5)%1;h0=a>2600?16+z*34:a>1000?10+z*16:5+z*7}D.b.push({a,h:Math.min(170,h0),m:p.render_min_height||0,r:P.map(r=>r.slice(0,-1).map(q=>[q[0]+ox,q[1]+oy]))})}});
+ each('transportation',(p,g,t)=>{if(t!==2||!RW[p.class]||p.class==='service'&&/parking|drive/.test(p.service||''))return;for(const l of g())for(const c of clip(l))D.r.push({c:p.class,w:RW[p.class],l:c.map(q=>[q[0]+ox,q[1]+oy])})});
+ const inb=q=>q[0]>=0&&q[1]>=0&&q[0]<EX&&q[1]<EX;
+ each('poi',(p,g,t)=>{const n=nice(p);if(!n||t!==1)return;const q=g()[0][0];if(inb(q))D.p.push([n,q[0]+ox,q[1]+oy,p.rank||50,p.class])});
+ each('place',(p,g,t)=>{const n=nice(p);if(!n||t!==1)return;const q=g()[0][0];if(inb(q)&&/suburb|neighbourhood|quarter|village|town/.test(p.class))D.p.push([n,q[0]+ox,q[1]+oy,0,'place'])});
+ const cl=(k)=>(p,g,t)=>{if(t!==3)return;for(const P of polys(g)){const r=P[0].map(q=>[Math.max(0,Math.min(EX,q[0]))+ox,Math.max(0,Math.min(EX,q[1]))+oy]);if(Math.abs(area(r))>1500)D[k].push([r])}};each('landcover',(p,g,t)=>{if(/grass|wood|farmland/.test(p.class))cl('g')(p,g,t)});each('water',(p,g,t)=>cl('w')(p,g,t));}
+/* street graph */
+export function graph(D){const mpu=2446*16384/16384*Math.cos(D.la*Math.PI/180)/EX,K=new Map(),n=[],adj=[];const id=(x,y)=>{const a=Math.round(x/5),b=Math.round(y/5);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const i=K.get((a+u)*1e5+b+v);if(i!==undefined&&Math.hypot(n[i][0]-x,n[i][1]-y)<5.5)return i}K.set(a*1e5+b,n.length);n.push([x,y]);adj.push([]);return n.length-1};
+ // split long pieces so side roads can join in the middle
+ const G=new Map(),cell=40,seg=[];D.r.forEach((r,ri)=>{for(let i=1;i<r.l.length;i++){const[a,b]=[r.l[i-1],r.l[i]],s={a,b,w:r.w,c:[]};seg.push(s);const L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(L/cell)+1;let pk;for(let k=0;k<=m;k++){const key=Math.floor((a[0]+(b[0]-a[0])*k/m)/cell)*1e4+Math.floor((a[1]+(b[1]-a[1])*k/m)/cell);if(key!==pk){(G.get(key)||G.set(key,[]).get(key)).push(s);pk=key}}}});
+ for(const r of D.r)for(const e of[r.l[0],r.l.at(-1)]){const a=Math.floor(e[0]/cell),b=Math.floor(e[1]/cell);let best=9,bs,bt;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const s of G.get((a+u)*1e4+b+v)||[]){const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],L=dx*dx+dy*dy;if(!L)continue;const t=((e[0]-s.a[0])*dx+(e[1]-s.a[1])*dy)/L;if(t<=.001||t>=.999)continue;const d=Math.hypot(s.a[0]+dx*t-e[0],s.a[1]+dy*t-e[1]);if(d<best){best=d;bs=s;bt=t}}if(bs)bs.c.push([bt,e])}
+ for(const s of seg){const P=[s.a,...s.c.sort((x,y)=>x[0]-y[0]).map(x=>x[1]),s.b].map(p=>id(...p));s.i=P;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k];if(a===b)continue;const d=Math.hypot(n[a][0]-n[b][0],n[a][1]-n[b][1])*mpu;adj[a].push([b,d,s.w]);adj[b].push([a,d,s.w])}}
+ // biggest connected part
+ const c=new Int32Array(n.length).fill(-1);let bi=0,bz=0,ci=0;for(let i=0;i<n.length;i++){if(c[i]>=0)continue;let z=0;const q=[i];c[i]=ci;while(q.length){const u=q.pop();z++;for(const[v]of adj[u])if(c[v]<0){c[v]=ci;q.push(v)}}if(z>bz){bz=z;bi=ci}ci++}
+ return{n,adj,seg,mpu,ok:i=>c[i]===bi,share:bz/n.length}}
+export function near(G,x,y){let b=1e9,k=0;for(let i=0;i<G.n.length;i++){if(!G.ok(i))continue;const d=(G.n[i][0]-x)**2+(G.n[i][1]-y)**2;if(d<b){b=d;k=i}}return k}
+export function flood(adj,s,cost){const n=adj.length,D=new Float64Array(n).fill(1e9),P=new Int32Array(n).fill(-1),h=[[0,s]];D[s]=0;const up=i=>{while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},dn=()=>{let i=0;for(;;){let l=2*i+1;if(l>=h.length)break;if(l+1<h.length&&h[l+1][0]<h[l][0])l++;if(h[i][0]<=h[l][0])break;[h[l],h[i]]=[h[i],h[l]];i=l}};while(h.length){const[d,u]=h[0],e=h.pop();if(h.length){h[0]=e;dn()}if(d>D[u])continue;for(const a of adj[u]){const c=d+cost(a);if(c<D[a[0]]){D[a[0]]=c;P[a[0]]=u;h.push([c,a[0]]);up(h.length-1)}}}return{D,P}}
+export const path=(P,e)=>{const o=[];for(let u=e;u>=0;u=P[u])o.push(u);return o.reverse()};
