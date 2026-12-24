@@ -1,1 +1,1 @@
-cd /home/claude/ww && npx esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outfile=site/app.js --log-level=warning
+cd /home/claude/ww && for p in main:app cat:catalogue; do npx esbuild src/${p%:*}.js --bundle --minify --format=esm --target=es2022 --outfile=site/${p#*:}.js --log-level=warning; done; rm -f site/a/terrier.webp; ls -la site/*.js | awk '{print $5,$9}'
