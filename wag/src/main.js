@@ -72,5 +72,5 @@ function frame(now){requestAnimationFrame(frame);if(!R)return;const dt=Math.min(
  if(rB){S.bo.tick(dt,px,py,t);scene(S.bo,rB)}
  if(fur){R.setScissorTest(false);S.fur.draw(fur.top,t,px,py,W,CH)}
  if(++fr>50){slow=slow*.95+(now-(frame.p||now))*.05;if(slow>27&&dpr>.75&&fr%60===0){dpr=Math.max(.75,dpr*.82);R.setPixelRatio(dpr);R.setSize(W,CH,false);slow=16}}frame.p=now}
-window.__w={S,pet,get cart(){return cart},jump(y){document.documentElement.style.scrollBehavior='auto';scrollTo(0,y);const h=$('#hall');sp=cl((y-h.offsetTop)/(h.offsetHeight-innerHeight))}};
+window.__w={S,R,pet,get cart(){return cart},jump(y){document.documentElement.style.scrollBehavior='auto';scrollTo(0,y);const h=$('#hall');sp=cl((y-h.offsetTop)/(h.offsetHeight-innerHeight))}};
 document.body.classList.remove('load');requestAnimationFrame(frame);if(R&&!still&&scrollY<innerHeight*.5)walk();
