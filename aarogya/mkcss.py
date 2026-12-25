@@ -46,3 +46,5 @@ sub("header{inset:12px 14px auto 16px;","header{inset:19px 24px auto 22px;gap:15
 sub(".lg svg{height:33px}",".lg svg{height:28px}")
 c=c.replace('header{position:absolute;z-index:20;inset:20px','header{position:absolute;z-index:20;inset:32px')
 open('site/style.css','w').write(c)
+open('site/style.css','a').write("@media(max-width:560px){header{gap:14px}.lg svg{height:26px}.cta{padding:4px 14px}}@media(max-width:370px){header{gap:9px}.lg svg{height:23px}}\n".replace('{{','{'))
+c=open('site/style.css').read().replace('f/lens.woff2','f/lens-cut.woff2').replace('f/lens-rs.woff2','f/lens-cut-rs.woff2');open('site/style.css','w').write(c)

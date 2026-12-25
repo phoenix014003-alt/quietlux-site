@@ -1,10 +1,10 @@
 [
  {
   "tags": [
+   "Painted",
    "3D",
    "Booking",
-   "Light and dark",
-   "Search"
+   "Light and dark"
   ],
   "stack": "Custom code",
   "id": "aarogya",
@@ -13,10 +13,10 @@
   "niche": "Pathology",
   "kind": "Client demo",
   "date": "2026-12-25",
-  "blurb": "The microscope is the website: every section opens through a lens, from the eyepiece down to blood cells and DNA. Pick tests and the right tubes fill up in a 3D rack, then book a home visit.",
+  "blurb": "A hand-painted medical atlas you can move through: brush strokes, ink lines and torn paper, with paint bleeding from one page into the next. Pick tests, watch the right tubes fill up, then book a home visit.",
   "color": [
-   "#ff6d1c",
-   "#0fa7a8"
+   "#dd6d33",
+   "#1f5560"
   ],
   "shot": true,
   "mshot": true

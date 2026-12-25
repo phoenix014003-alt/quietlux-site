@@ -60,3 +60,4 @@ main,header,.ar,#wh{opacity:1;transition:opacity .7s,color .5s .25s}.load main,.
 @media(max-width:820px) and (max-height:700px){.nt{font-size:13px}.sgm+.ld,.ld{font-size:16.500px}.tl{height:66svh}#re{font-size:16px}}
 @media(max-width:370px){.cta{padding:4px 12px;font-size:14px}.lg svg{height:30px}header{gap:7px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+@media(max-width:560px){header{gap:14px}.lg svg{height:26px}.cta{padding:4px 14px}}@media(max-width:370px){header{gap:9px}.lg svg{height:23px}}
