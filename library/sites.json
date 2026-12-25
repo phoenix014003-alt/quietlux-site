@@ -2,6 +2,28 @@
  {
   "tags": [
    "3D",
+   "Booking",
+   "Light and dark",
+   "Search"
+  ],
+  "stack": "Custom code",
+  "id": "aarogya",
+  "name": "Aarogya Labs",
+  "url": "https://aarogya-tests.vercel.app",
+  "niche": "Pathology",
+  "kind": "Client demo",
+  "date": "2026-12-25",
+  "blurb": "The microscope is the website: every section opens through a lens, from the eyepiece down to blood cells and DNA. Pick tests and the right tubes fill up in a 3D rack, then book a home visit.",
+  "color": [
+   "#ff6d1c",
+   "#0fa7a8"
+  ],
+  "shot": true,
+  "mshot": true
+ },
+ {
+  "tags": [
+   "3D",
    "Maps",
    "Tracking",
    "Dark and light"
