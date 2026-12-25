@@ -1,4 +1,4 @@
-import * as T from 'three';import {PI,TAU,V,lerp,cl,ss,C,rnd,seed,mesh,vn,phys,rim,glow} from './kit.js';
+import * as T from 'three';import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {PI,TAU,V,lerp,cl,ss,C,rnd,seed,mesh,vn,phys,rim,glow} from './kit.js';
 // true proportions: 10.5 pairs a turn, rise .34 of the radius, one groove wider than the other
 const RISE=.34,TW=TAU/10.5,GR=2.35;
 export class Dna{
