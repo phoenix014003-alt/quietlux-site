@@ -48,3 +48,4 @@ c=c.replace('header{position:absolute;z-index:20;inset:20px','header{position:ab
 open('site/style.css','w').write(c)
 open('site/style.css','a').write("@media(max-width:560px){header{gap:14px}.lg svg{height:26px}.cta{padding:4px 14px}}@media(max-width:370px){header{gap:9px}.lg svg{height:23px}}\n".replace('{{','{'))
 c=open('site/style.css').read().replace('f/lens.woff2','f/lens-cut.woff2').replace('f/lens-rs.woff2','f/lens-cut-rs.woff2');open('site/style.css','w').write(c)
+open('site/style.css','a').write('h1{font-size:clamp(54px,7.7vw,150px)}@media(max-width:820px),(max-width:1000px) and (orientation:portrait){h1{font-size:min(14.2vw,12svh,112px)}}@media(min-width:821px) and (max-height:760px){h1{font-size:min(7.7vw,17svh)}}\n')
